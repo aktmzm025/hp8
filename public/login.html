@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 - River Dice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <nav class="nav-center">
+                <a href="game-play.html">게임 플레이</a>
+                <a href="game-intro.html">게임 소개</a>
+                <a href="gallery.html">자료실</a>
+                <a href="index.html">
+                    <img src="img/KakaoTalk_20250724_174131534_01.png" alt="River Dice 홈페이지로 이동" class="logo">
+                </a>
+                <a href="community.html">커뮤니티</a>
+                <a href="customer-service.html">고객센터</a>
+                <a href="store.html">스토어</a>
+            </nav>
+            <div class="auth-links">
+                <a href="signup.html">회원가입</a>
+                <a href="login.html" class="active">로그인</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="flex-center" style="min-height: 500px; padding: 40px 20px;">
+            <div class="card" style="width: 100%; max-width: 400px;">
+                <div class="text-center mb-3">
+                    <h1>로그인</h1>
+                    <p class="text-secondary">River Dice에 오신 것을 환영합니다!</p>
+                </div>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="email">이메일 또는 아이디</label>
+                        <input type="text" id="email" placeholder="이메일 또는 아이디를 입력하세요" required style="padding-left: 45px;">
+                        <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--text-light);">📧</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">비밀번호</label>
+                        <input type="password" id="password" placeholder="비밀번호를 입력하세요" required style="padding-left: 45px; padding-right: 45px;">
+                        <span style="position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 16px; color: var(--text-light);">🔒</span>
+                        <button type="button" id="togglePassword" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; font-size: 16px;">◉</button>
+                    </div>
+                    
+                    <div class="flex-between mb-2" style="font-size: 14px;">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="checkbox" id="rememberMe">
+                            로그인 상태 유지
+                        </label>
+                        <a href="#" style="color: var(--primary); text-decoration: none;" onclick="showForgotPassword()">비밀번호를 잊으셨나요?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" style="width: 100%; margin-bottom: 20px;">로그인</button>
+                </form>
+                
+                <div class="text-center" style="margin: 30px 0; position: relative;">
+                    <span style="background: white; padding: 0 15px; color: var(--text-light); font-size: 14px;">또는</span>
+                    <div style="position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: var(--border); z-index: -1;"></div>
+                </div>
+                
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 30px;">
+                    <button class="btn-secondary" onclick="socialLogin('google')" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        🔍 Google로 로그인
+                    </button>
+                    <button class="btn-secondary" onclick="socialLogin('kakao')" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        💬 카카오로 로그인
+                    </button>
+                </div>
+                
+                <div class="text-center" style="padding-top: 20px; border-top: 1px solid var(--border);">
+                    <span class="text-secondary">아직 계정이 없으신가요?</span>
+                    <a href="signup.html" style="color: var(--primary); text-decoration: none; font-weight: 600; margin-left: 8px;">회원가입하기</a>
+                </div>
+                
+                <div style="background: var(--bg-light); padding: 20px; border-radius: 10px; margin-top: 20px;">
+                    <h4 class="text-center mb-2">빠른 로그인 (데모)</h4>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                        <button onclick="quickLogin('user')" style="padding: 8px 12px; background: var(--primary); color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 12px;">일반 사용자</button>
+                        <button onclick="quickLogin('admin')" style="padding: 8px 12px; background: var(--primary); color: white; border: none; border-radius: 5px; cursor: pointer; font-size: 12px;">관리자</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card" style="width: 100%; max-width: 400px; margin-left: 30px;" id="loginBenefits">
+                <h3 class="text-center mb-3">로그인 혜택</h3>
+                <div style="display: flex; flex-direction: column; gap: 15px;">
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="font-size: 24px; width: 40px; text-align: center;">🎁</div>
+                        <div>
+                            <h4 style="margin-bottom: 5px;">일일 보상</h4>
+                            <p class="text-secondary" style="margin: 0; font-size: 14px;">매일 로그인하고 특별한 보상을 받으세요</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="font-size: 24px; width: 40px; text-align: center;">📊</div>
+                        <div>
+                            <h4 style="margin-bottom: 5px;">진행 상황 저장</h4>
+                            <p class="text-secondary" style="margin: 0; font-size: 14px;">게임 진행도와 통계가 자동 저장됩니다</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="font-size: 24px; width: 40px; text-align: center;">👥</div>
+                        <div>
+                            <h4 style="margin-bottom: 5px;">친구와 플레이</h4>
+                            <p class="text-secondary" style="margin: 0; font-size: 14px;">친구들과 함께 더욱 재미있게 플레이하세요</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 15px;">
+                        <div style="font-size: 24px; width: 40px; text-align: center;">🏆</div>
+                        <div>
+                            <h4 style="margin-bottom: 5px;">랭킹 참여</h4>
+                            <p class="text-secondary" style="margin: 0; font-size: 14px;">리더보드에서 다른 플레이어와 경쟁하세요</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="forgotPasswordModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>비밀번호 찾기</h2>
+            <form id="forgotPasswordForm">
+                <div class="form-group">
+                    <label for="resetEmail">등록된 이메일 주소</label>
+                    <input type="email" id="resetEmail" placeholder="가입시 사용한 이메일을 입력하세요" required>
+                </div>
+                <p style="font-size: 14px; color: var(--text-secondary); margin-bottom: 20px;">입력하신 이메일로 비밀번호 재설정 링크를 보내드립니다.</p>
+                <div style="display: flex; gap: 15px; justify-content: center;">
+                    <button type="submit" class="btn-primary">재설정 링크 보내기</button>
+                    <button type="button" class="btn-secondary" onclick="Modal.close()">취소</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script>
+        // 로그인 관리 (압축됨)
+        class LoginManager {
+            static init() {
+                Events.on(Utils.$('#loginForm'), 'submit', this.handleLogin);
+                Events.on(Utils.$('#forgotPasswordForm'), 'submit', this.handleForgotPassword);
+                Events.on(Utils.$('#togglePassword'), 'click', this.togglePassword);
+                this.loadSavedData();
+            }
+
+            static async handleLogin(e) {
+                e.preventDefault();
+                const email = Utils.$('#email').value;
+                const password = Utils.$('#password').value;
+                const rememberMe = Utils.$('#rememberMe').checked;
+                
+                if (!Form.validate(e.target)) return;
+                
+                Loading.show('로그인 중...');
+                
+                try {
+                    const response = await API.post('/login', { email, password });
+                    Loading.hide();
+                    
+                    if (response.success) {
+                        LoginManager.loginSuccess(response.data, rememberMe, email);
+                    } else {
+                        Notification.error(response.message || '로그인에 실패했습니다.');
+                    }
+                } catch (error) {
+                    Loading.hide();
+                    console.error('로그인 오류:', error);
+                    Notification.error('서버 연결에 실패했습니다. 데모 모드로 진행합니다.');
+                    setTimeout(() => LoginManager.demoLogin(email, password, rememberMe), 1000);
+                }
+            }
+
+            static demoLogin(email, password, rememberMe) {
+                const users = {
+                    'admin@riverdice.com': { password: 'admin123', name: '관리자', type: 'admin' },
+                    'user@riverdice.com': { password: 'user123', name: '일반사용자', type: 'user' }
+                };
+                
+                const user = users[email];
+                if (user && user.password === password) {
+                    const userData = { username: user.name, gold: 2500, skins: ['SKIN_001'] };
+                    LoginManager.loginSuccess(userData, rememberMe, email, user.type);
+                } else if (email.includes('@') && password.length >= 6) {
+                    const userData = { username: email.split('@')[0], gold: 1000, skins: ['SKIN_001'] };
+                    LoginManager.loginSuccess(userData, rememberMe, email, 'user');
+                } else {
+                    Notification.error('이메일 또는 비밀번호가 올바르지 않습니다.');
+                }
+            }
+
+            static loginSuccess(userData, rememberMe, email, userType = 'user') {
+                if (rememberMe) Storage.set('rememberedEmail', email);
+                AuthManager.loginSuccess({ ...userData, userType });
+                Notification.success(`환영합니다, ${userData.username}님!`);
+                setTimeout(() => location.href = userType === 'admin' ? 'admin.html' : 'index.html', 1000);
+            }
+
+            static async handleForgotPassword(e) {
+                e.preventDefault();
+                const email = Utils.$('#resetEmail').value;
+                if (!email) {
+                    Notification.error('이메일 주소를 입력해주세요.');
+                    return;
+                }
+                
+                Loading.show('이메일 발송 중...');
+                
+                try {
+                    await API.post('/send-verification', { email });
+                    Loading.hide();
+                    Notification.success(`${email}로 비밀번호 재설정 링크를 보냈습니다.`);
+                    Modal.close();
+                    Utils.$('#forgotPasswordForm').reset();
+                } catch (error) {
+                    Loading.hide();
+                    Notification.success(`${email}로 비밀번호 재설정 링크를 보냈습니다. (데모)`);
+                    Modal.close();
+                    Utils.$('#forgotPasswordForm').reset();
+                }
+            }
+
+            static togglePassword() {
+                const passwordField = Utils.$('#password');
+                const toggleBtn = Utils.$('#togglePassword');
+                
+                if (passwordField.type === 'password') {
+                    passwordField.type = 'text';
+                    toggleBtn.textContent = '🙈';
+                } else {
+                    passwordField.type = 'password';
+                    toggleBtn.textContent = '◉';
+                }
+            }
+
+            static loadSavedData() {
+                const savedEmail = Storage.get('rememberedEmail');
+                if (savedEmail) {
+                    Utils.$('#email').value = savedEmail;
+                    Utils.$('#rememberMe').checked = true;
+                }
+            }
+        }
+
+        function socialLogin(provider) {
+            const providers = { 'google': 'Google', 'kakao': '카카오' };
+            Loading.show(`${providers[provider]} 로그인 중...`);
+            
+            setTimeout(() => {
+                Loading.hide();
+                const socialUserData = {
+                    username: `${provider}_user`,
+                    gold: 1500,
+                    skins: ['SKIN_001', 'SKIN_002']
+                };
+                AuthManager.loginSuccess(socialUserData);
+                Notification.success(`${providers[provider]} 로그인이 성공했습니다!`);
+                setTimeout(() => location.href = 'index.html', 1000);
+            }, 2000);
+        }
+
+        function quickLogin(userType) {
+            const users = {
+                'user': { email: 'user@riverdice.com', password: 'user123' },
+                'admin': { email: 'admin@riverdice.com', password: 'admin123' }
+            };
+            
+            const user = users[userType];
+            Utils.$('#email').value = user.email;
+            Utils.$('#password').value = user.password;
+            Notification.info('계정 정보가 자동 입력되었습니다.');
+        }
+
+        function showForgotPassword() { Modal.open('forgotPasswordModal'); }
+
+        function handleResize() {
+            const benefits = Utils.$('#loginBenefits');
+            if (window.innerWidth <= 768) {
+                benefits.style.marginLeft = '0';
+                benefits.style.marginTop = '30px';
+            } else {
+                benefits.style.marginLeft = '30px';
+                benefits.style.marginTop = '0';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            AuthManager.forceLogout(); // 로그인 페이지에서는 항상 로그아웃 상태
+            LoginManager.init();
+            handleResize();
+        });
+
+        window.addEventListener('resize', handleResize);
+    </script>
+</body>
+</html>

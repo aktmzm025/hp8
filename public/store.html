@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스토어 - River Dice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <nav class="nav-center">
+                <a href="game-play.html">게임 플레이</a>
+                <a href="game-intro.html">게임 소개</a>
+                <a href="gallery.html">자료실</a>
+                <a href="index.html">
+                    <img src="img/KakaoTalk_20250724_174131534_01.png" alt="River Dice 홈페이지로 이동" class="logo">
+                </a>
+                <a href="community.html">커뮤니티</a>
+                <a href="customer-service.html">고객센터</a>
+                <a href="store.html">스토어</a>
+            </nav>
+            <div class="auth-links">
+                <a href="signup.html">회원가입</a>
+                <a href="login.html">로그인</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="text-center mb-4">
+            <h1>River Dice 스토어</h1>
+            <p class="text-secondary">게임을 더욱 재미있게 만들어줄 아이템들을 구매하세요!</p>
+            
+            <div class="user-wallet">
+                <div class="points-display">
+                    <span style="font-size: 24px;">💰</span>
+                    <span class="points-amount" id="userPoints">2,500</span>
+                    <span class="text-secondary">포인트</span>
+                </div>
+                <div class="cart-display" onclick="openCart()">
+                    <span style="font-size: 24px;">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-center mb-4" style="gap: 15px; flex-wrap: wrap;">
+            <button class="category-btn active" data-category="all">전체</button>
+            <button class="category-btn" data-category="dice">주사위</button>
+            <button class="category-btn" data-category="themes">테마</button>
+            <button class="category-btn" data-category="boosters">부스터</button>
+            <button class="category-btn" data-category="packages">패키지</button>
+            <button class="category-btn" data-category="premium">프리미엄</button>
+        </div>
+
+        <section class="mb-4" style="background: linear-gradient(135deg, var(--accent), var(--warning)); border-radius: var(--radius-lg); padding: 40px; color: white;">
+            <div class="flex-between">
+                <div>
+                    <h2 style="margin-bottom: 10px;">🔥 주간 특가 세일!</h2>
+                    <p style="margin-bottom: 15px; opacity: 0.9;">프리미엄 아이템 최대 50% 할인</p>
+                    <div id="saleTimer" style="background: rgba(255,255,255,0.2); padding: 10px 20px; border-radius: 25px; font-weight: bold; display: inline-block;"></div>
+                </div>
+                <div style="font-size: 48px;">💎</div>
+            </div>
+        </section>
+
+        <section class="mb-4">
+            <h2 class="text-center mb-3">인기 상품</h2>
+            <div class="product-grid" id="storeProducts"></div>
+        </section>
+
+        <section class="card">
+            <h2 class="text-center mb-3">포인트 충전</h2>
+            <div class="grid-3" id="pointsPackages"></div>
+        </section>
+    </main>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>🛒 장바구니</h2>
+            <div id="cartItems"></div>
+            <div style="border-top: 2px solid var(--border); padding-top: 20px; margin-top: 20px;">
+                <div class="text-center mb-3" style="font-size: 20px; font-weight: bold;">
+                    총 금액: <span id="cartTotal">0</span> 포인트
+                </div>
+                <div class="flex" style="gap: 15px; justify-content: center;">
+                    <button class="btn-secondary" onclick="clearCart()">전체 삭제</button>
+                    <button class="btn-primary" onclick="checkout()">구매하기</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script>
+        // 스토어 데이터 (압축됨)
+        const storeData = {
+            products: [
+                { name: '골드 주사위 세트', price: 1500, category: 'dice', badge: 'hot', rating: 127 },
+                { name: '다이아몬드 주사위 세트', price: 2250, originalPrice: 3000, category: 'dice', badge: 'sale', rating: 89 },
+                { name: '오션 테마팩', price: 1200, category: 'themes', badge: 'new', rating: 64 },
+                { name: '럭키 부스터', price: 500, category: 'boosters', rating: 203 },
+                { name: '파워 부스터', price: 750, category: 'boosters', rating: 156 },
+                { name: '스타터 패키지', price: 2000, category: 'packages', badge: 'premium', rating: 98 },
+                { name: '우주 테마팩', price: 1300, category: 'themes', rating: 78 },
+                { name: 'VIP 월간 패스', price: 5000, category: 'premium', badge: 'exclusive', rating: 234 },
+                { name: '크리스탈 주사위 세트', price: 1800, category: 'dice', rating: 123 }
+            ],
+            pointsPackages: [
+                { points: 1000, price: 1000, discount: 0 },
+                { points: 5000, price: 4500, discount: 10, popular: true },
+                { points: 10000, price: 8000, discount: 20 }
+            ]
+        };
+
+        let cart = [];
+        let userPoints = 2500;
+
+        // 스토어 클래스 (압축됨)
+        class Store {
+            static init() {
+                this.renderProducts();
+                this.renderPointsPackages();
+                this.bindEvents();
+                this.startSaleTimer();
+                this.updateUI();
+            }
+
+            static renderProducts(filter = 'all') {
+                const grid = Utils.$('#storeProducts');
+                const filtered = filter === 'all' ? storeData.products : storeData.products.filter(p => p.category === filter);
+                
+                grid.innerHTML = filtered.map(product => `
+                    <div class="product-card" data-category="${product.category}">
+                        <div class="product-image">
+                            ${product.badge ? `<div class="product-badge ${product.badge}">${this.getBadgeText(product.badge)}</div>` : ''}
+                            <span>${this.getProductIcon(product.category)} ${product.name}</span>
+                        </div>
+                        <div class="product-info">
+                            <h3>${product.name}</h3>
+                            <p class="product-description">${this.getDescription(product.category)}</p>
+                            <div class="product-rating">⭐⭐⭐⭐⭐ (${product.rating})</div>
+                            <div class="product-price">
+                                <span class="current-price">${Utils.formatNumber(product.price)} 포인트</span>
+                                ${product.originalPrice ? `<span class="original-price">${Utils.formatNumber(product.originalPrice)} 포인트</span>` : ''}
+                            </div>
+                            <button class="btn-primary" style="width: 100%; margin-top: 15px;" onclick="Store.addToCart('${product.name}', ${product.price})">
+                                장바구니 담기
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            static renderPointsPackages() {
+                const grid = Utils.$('#pointsPackages');
+                grid.innerHTML = storeData.pointsPackages.map(pkg => `
+                    <div class="card text-center ${pkg.popular ? 'popular' : ''}" onclick="Store.purchasePoints(${pkg.points}, ${pkg.price})" style="cursor: pointer; position: relative; ${pkg.popular ? 'background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white;' : ''}">
+                        ${pkg.popular ? '<div style="position: absolute; top: -10px; right: -10px; background: var(--accent); color: white; padding: 5px 10px; border-radius: 15px; font-size: 12px; font-weight: 600;">인기</div>' : ''}
+                        <div style="font-size: 36px; margin-bottom: 15px;">${pkg.points >= 10000 ? '👑' : pkg.points >= 5000 ? '💎' : '💰'}</div>
+                        <h3>${Utils.formatNumber(pkg.points)} 포인트</h3>
+                        <p style="font-size: 24px; font-weight: bold; margin: 10px 0;">₩${Utils.formatNumber(pkg.price)}</p>
+                        ${pkg.discount ? `<p style="font-size: 14px; opacity: 0.8;">${pkg.discount}% 할인!</p>` : ''}
+                    </div>
+                `).join('');
+            }
+
+            static bindEvents() {
+                Events.delegate(document, '.category-btn', 'click', function() {
+                    Utils.$$('.category-btn').forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    Store.renderProducts(this.dataset.category);
+                });
+            }
+
+            static addToCart(name, price) {
+                const existing = cart.find(item => item.name === name);
+                if (existing) {
+                    existing.quantity += 1;
+                } else {
+                    cart.push({ name, price, quantity: 1 });
+                }
+                
+                this.updateUI();
+                Notification.success(`${name}이(가) 장바구니에 추가되었습니다!`);
+            }
+
+            static updateUI() {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                Utils.$('#cartCount').textContent = totalItems;
+                Utils.$('#userPoints').textContent = Utils.formatNumber(userPoints);
+            }
+
+            static purchasePoints(points, price) {
+                if (confirm(`${Utils.formatNumber(points)} 포인트를 ₩${Utils.formatNumber(price)}에 구매하시겠습니까?`)) {
+                    userPoints += points;
+                    this.updateUI();
+                    Notification.success(`${Utils.formatNumber(points)} 포인트가 충전되었습니다!`);
+                }
+            }
+
+            static startSaleTimer() {
+                let timeLeft = 86400; // 24시간
+                const timer = Utils.$('#saleTimer');
+                
+                setInterval(() => {
+                    const hours = Math.floor(timeLeft / 3600);
+                    const minutes = Math.floor((timeLeft % 3600) / 60);
+                    const seconds = timeLeft % 60;
+                    
+                    timer.textContent = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')} 남음`;
+                    
+                    timeLeft--;
+                    if (timeLeft < 0) timeLeft = 86400;
+                }, 1000);
+            }
+
+            static getBadgeText(badge) {
+                const badges = {
+                    'hot': '인기', 'sale': '할인', 'new': '신상', 
+                    'premium': '프리미엄', 'exclusive': '한정'
+                };
+                return badges[badge] || badge;
+            }
+
+            static getProductIcon(category) {
+                const icons = {
+                    'dice': '🎲', 'themes': '🌊', 'boosters': '⚡',
+                    'packages': '🎁', 'premium': '👑'
+                };
+                return icons[category] || '🎮';
+            }
+
+            static getDescription(category) {
+                const descriptions = {
+                    'dice': '고품질 주사위로 게임의 재미를 더합니다',
+                    'themes': '아름다운 배경으로 몰입감을 높입니다',
+                    'boosters': '게임 플레이에 특별한 효과를 제공합니다',
+                    'packages': '다양한 아이템이 포함된 패키지입니다',
+                    'premium': '최고급 프리미엄 아이템입니다'
+                };
+                return descriptions[category] || '게임을 더욱 재미있게 만듭니다';
+            }
+        }
+
+        // 장바구니 관리 (압축됨)
+        function openCart() {
+            if (cart.length === 0) {
+                Modal.open('cartModal', '<p class="text-center" style="padding: 40px; color: var(--text-secondary);">장바구니가 비어있습니다.</p>');
+                return;
+            }
+
+            let totalPrice = 0;
+            const cartHTML = cart.map(item => {
+                totalPrice += item.price * item.quantity;
+                return `
+                    <div class="flex-between" style="padding: 15px; border-bottom: 1px solid var(--border);">
+                        <div>
+                            <h4>${item.name}</h4>
+                            <p class="text-secondary">${Utils.formatNumber(item.price)} 포인트</p>
+                        </div>
+                        <div class="flex" style="align-items: center; gap: 10px;">
+                            <button onclick="changeQuantity('${item.name}', -1)" style="width: 30px; height: 30px; border: 1px solid var(--border); background: white; border-radius: 5px; cursor: pointer;">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="changeQuantity('${item.name}', 1)" style="width: 30px; height: 30px; border: 1px solid var(--border); background: white; border-radius: 5px; cursor: pointer;">+</button>
+                            <button onclick="removeFromCart('${item.name}')" style="background: var(--accent); color: white; border: none; width: 25px; height: 25px; border-radius: 50%; cursor: pointer;">×</button>
+                        </div>
+                        <div style="font-weight: 600; color: var(--primary);">
+                            ${Utils.formatNumber(item.price * item.quantity)} 포인트
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            
+            Utils.$('#cartItems').innerHTML = cartHTML;
+            Utils.$('#cartTotal').textContent = Utils.formatNumber(totalPrice);
+            Modal.open('cartModal');
+        }
+
+        function changeQuantity(itemName, change) {
+            const item = cart.find(item => item.name === itemName);
+            if (item) {
+                item.quantity += change;
+                if (item.quantity <= 0) {
+                    removeFromCart(itemName);
+                } else {
+                    Store.updateUI();
+                    openCart();
+                }
+            }
+        }
+
+        function removeFromCart(itemName) {
+            cart = cart.filter(item => item.name !== itemName);
+            Store.updateUI();
+            openCart();
+        }
+
+        function clearCart() {
+            cart = [];
+            Store.updateUI();
+            openCart();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                Notification.error('장바구니가 비어있습니다.');
+                return;
+            }
+            
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            
+            if (userPoints < totalPrice) {
+                Notification.error('포인트가 부족합니다. 포인트를 충전해주세요.');
+                return;
+            }
+            
+            if (confirm(`총 ${Utils.formatNumber(totalPrice)} 포인트로 구매하시겠습니까?`)) {
+                userPoints -= totalPrice;
+                cart = [];
+                Store.updateUI();
+                Modal.close();
+                Notification.success('구매가 완료되었습니다! 아이템이 인벤토리에 추가되었습니다.');
+            }
+        }
+
+        // 초기화
+        document.addEventListener('DOMContentLoaded', () => Store.init());
+    </script>
+</body>
+</html>

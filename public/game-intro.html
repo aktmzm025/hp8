@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게임 소개 - River Dice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <nav class="nav-center">
+                <a href="game-play.html">게임 플레이</a>
+                <a href="game-intro.html">게임 소개</a>
+                <a href="gallery.html">자료실</a>
+                <a href="index.html">
+                    <img src="img/KakaoTalk_20250724_174131534_01.png" alt="River Dice 홈페이지로 이동" class="logo">
+                </a>
+                <a href="community.html">커뮤니티</a>
+                <a href="customer-service.html">고객센터</a>
+                <a href="store.html">스토어</a>
+            </nav>
+            <div class="auth-links">
+                <a href="signup.html">회원가입</a>
+                <a href="login.html">로그인</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="game-intro-container">
+            <div class="intro-hero">
+                <div class="banner-image">
+                    <div class="banner-content">
+                        <h1>River Dice</h1>
+                        <p>전략과 운이 만나는 흥미진진한 주사위 게임의 세계로!</p>
+                        <button class="banner-btn" onclick="location.href='game-play.html'">지금 플레이하기</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 게임 트레일러 섹션 -->
+            <section class="intro-section trailer-section">
+                <h2>게임 트레일러</h2>
+                <div class="video-container">
+                    <div class="video-placeholder" onclick="playTrailer()">
+                        <div class="play-button">▶️</div>
+                        <p>클릭하여 River Dice 트레일러 시청</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="intro-section">
+                <h2>게임 소개</h2>
+                <div class="game-description">
+                    <p>River Dice는 전략과 운이 만나는 혁신적인 주사위 게임입니다. 강을 따라 흘러가며 다양한 도전과 모험을 경험하고, 상대방과의 치열한 두뇌 싸움을 즐겨보세요.</p>
+                    <p>단순해 보이는 주사위 게임이지만, 깊이 있는 전략과 심리전이 펼쳐지는 매력적인 게임입니다. 초보자도 쉽게 배울 수 있지만, 마스터하기까지는 오랜 시간이 걸리는 게임의 진수를 느껴보세요.</p>
+                </div>
+            </section>
+
+            <section class="intro-section">
+                <h2>주요 특징</h2>
+                <div class="features-grid">
+                    <div class="feature-card" onclick="showFeatureDetail('dice')">
+                        <div class="feature-icon">🎲</div>
+                        <h3>다양한 주사위</h3>
+                        <p>여러 종류의 특별한 주사위로 게임의 재미를 더합니다</p>
+                        <div class="feature-detail">
+                            <small>6가지 특수 주사위와 15가지 스킨</small>
+                        </div>
+                    </div>
+                    <div class="feature-card" onclick="showFeatureDetail('river')">
+                        <div class="feature-icon">🌊</div>
+                        <h3>강 테마</h3>
+                        <p>아름다운 강을 배경으로 한 몰입감 있는 게임 환경</p>
+                        <div class="feature-detail">
+                            <small>12개의 독특한 강변 맵</small>
+                        </div>
+                    </div>
+                    <div class="feature-card" onclick="showFeatureDetail('realtime')">
+                        <div class="feature-icon">⚡</div>
+                        <h3>실시간 플레이</h3>
+                        <p>다른 플레이어들과 실시간으로 경쟁하는 재미</p>
+                        <div class="feature-detail">
+                            <small>최대 8명 동시 플레이 지원</small>
+                        </div>
+                    </div>
+                    <div class="feature-card" onclick="showFeatureDetail('ranking')">
+                        <div class="feature-icon">🏆</div>
+                        <h3>랭킹 시스템</h3>
+                        <p>실력을 증명하고 최고의 플레이어가 되어보세요</p>
+                        <div class="feature-detail">
+                            <small>시즌별 리그 시스템 운영</small>
+                        </div>
+                    </div>
+                    <div class="feature-card" onclick="showFeatureDetail('strategy')">
+                        <div class="feature-icon">🧠</div>
+                        <h3>전략적 플레이</h3>
+                        <p>단순한 운이 아닌 깊이 있는 전략이 필요합니다</p>
+                        <div class="feature-detail">
+                            <small>50가지 이상의 전략 조합</small>
+                        </div>
+                    </div>
+                    <div class="feature-card" onclick="showFeatureDetail('social')">
+                        <div class="feature-icon">👥</div>
+                        <h3>소셜 기능</h3>
+                        <p>친구들과 함께 즐기고 커뮤니티에 참여하세요</p>
+                        <div class="feature-detail">
+                            <small>길드 시스템과 토너먼트</small>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 게임 스크린샷 섹션 -->
+            <section class="intro-section">
+                <h2>게임 스크린샷</h2>
+                <div class="screenshot-grid">
+                    <div class="screenshot-item" onclick="openScreenshot('메인 게임 화면')">
+                        <div class="screenshot-image">
+                            <span>📱 메인 게임 화면</span>
+                        </div>
+                        <p>메인 게임 플레이 화면</p>
+                    </div>
+                    <div class="screenshot-item" onclick="openScreenshot('멀티플레이어 모드')">
+                        <div class="screenshot-image">
+                            <span>👥 멀티플레이어 모드</span>
+                        </div>
+                        <p>최대 8명과 함께하는 멀티플레이</p>
+                    </div>
+                    <div class="screenshot-item" onclick="openScreenshot('커스터마이징')">
+                        <div class="screenshot-image">
+                            <span>🎨 커스터마이징</span>
+                        </div>
+                        <p>다양한 주사위와 테마 선택</p>
+                    </div>
+                    <div class="screenshot-item" onclick="openScreenshot('랭킹 시스템')">
+                        <div class="screenshot-image">
+                            <span>🏆 랭킹 시스템</span>
+                        </div>
+                        <p>경쟁적인 랭킹 시스템</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="intro-section">
+                <h2>게임 방법</h2>
+                <div class="gameplay-steps">
+                    <div class="step" onclick="expandStep(this)">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>게임 시작</h3>
+                            <p>방을 만들거나 다른 플레이어의 방에 참여하세요</p>
+                            <div class="step-details">
+                                <ul>
+                                    <li>빠른 매칭으로 자동 참여</li>
+                                    <li>친구 초대로 프라이빗 룸 생성</li>
+                                    <li>난이도별 방 선택 가능</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step" onclick="expandStep(this)">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>주사위 굴리기</h3>
+                            <p>차례가 되면 주사위를 굴려 점수를 획득하세요</p>
+                            <div class="step-details">
+                                <ul>
+                                    <li>기본 주사위와 특수 주사위 선택</li>
+                                    <li>타이밍에 따른 보너스 점수</li>
+                                    <li>연속 콤보 시스템</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step" onclick="expandStep(this)">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>전략 수립</h3>
+                            <p>상황에 맞는 최적의 전략을 세워 승리하세요</p>
+                            <div class="step-details">
+                                <ul>
+                                    <li>위험도와 보상의 균형</li>
+                                    <li>상대방 패턴 분석</li>
+                                    <li>아이템과 스킬 활용</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="step" onclick="expandStep(this)">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>승리 조건</h3>
+                            <p>목표 점수에 먼저 도달하거나 상대를 제압하세요</p>
+                            <div class="step-details">
+                                <ul>
+                                    <li>다양한 게임 모드별 승리 조건</li>
+                                    <li>특수 미션 완료</li>
+                                    <li>시간 제한 내 최고 점수</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 게임 모드 소개 -->
+            <section class="intro-section">
+                <h2>게임 모드</h2>
+                <div class="game-modes">
+                    <div class="mode-card" onclick="selectMode('classic')">
+                        <div class="mode-icon">🎯</div>
+                        <h3>클래식 모드</h3>
+                        <p>전통적인 River Dice 규칙으로 플레이</p>
+                        <div class="mode-info">
+                            <span>플레이어: 2-4명</span>
+                            <span>시간: 15-20분</span>
+                        </div>
+                    </div>
+                    <div class="mode-card" onclick="selectMode('blitz')">
+                        <div class="mode-icon">⚡</div>
+                        <h3>블리츠 모드</h3>
+                        <p>빠른 속도의 스피드 게임</p>
+                        <div class="mode-info">
+                            <span>플레이어: 2-8명</span>
+                            <span>시간: 5-10분</span>
+                        </div>
+                    </div>
+                    <div class="mode-card" onclick="selectMode('tournament')">
+                        <div class="mode-icon">🏆</div>
+                        <h3>토너먼트</h3>
+                        <p>경쟁적인 랭크 게임</p>
+                        <div class="mode-info">
+                            <span>플레이어: 16-64명</span>
+                            <span>시간: 1-2시간</span>
+                        </div>
+                    </div>
+                    <div class="mode-card" onclick="selectMode('custom')">
+                        <div class="mode-icon">⚙️</div>
+                        <h3>커스텀 모드</h3>
+                        <p>나만의 규칙으로 게임 생성</p>
+                        <div class="mode-info">
+                            <span>플레이어: 1-8명</span>
+                            <span>시간: 자유</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="intro-section">
+                <h2>시스템 요구사항</h2>
+                <div class="requirements">
+                    <div class="req-column">
+                        <h3>최소 사양</h3>
+                        <ul>
+                            <li>운영체제: Windows 10 / macOS 10.14</li>
+                            <li>프로세서: Intel i3 또는 동급</li>
+                            <li>메모리: 4GB RAM</li>
+                            <li>그래픽: DirectX 11 지원</li>
+                            <li>네트워크: 인터넷 연결 필수</li>
+                            <li>저장공간: 2GB 이상</li>
+                        </ul>
+                    </div>
+                    <div class="req-column">
+                        <h3>권장 사양</h3>
+                        <ul>
+                            <li>운영체제: Windows 11 / macOS 12.0</li>
+                            <li>프로세서: Intel i5 또는 동급</li>
+                            <li>메모리: 8GB RAM</li>
+                            <li>그래픽: 전용 그래픽 카드</li>
+                            <li>네트워크: 고속 인터넷 연결</li>
+                            <li>저장공간: 4GB 이상</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="platform-support">
+                    <h3>지원 플랫폼</h3>
+                    <div class="platforms">
+                        <div class="platform">🖥️ PC (Windows)</div>
+                        <div class="platform">🍎 Mac (macOS)</div>
+                        <div class="platform">📱 iOS</div>
+                        <div class="platform">🤖 Android</div>
+                        <div class="platform">🌐 웹 브라우저</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 다운로드 섹션 -->
+            <section class="intro-section download-section">
+                <h2>지금 다운로드하세요!</h2>
+                <div class="download-buttons">
+                    <button class="download-btn pc" onclick="downloadGame('pc')">
+                        <span class="download-icon">🖥️</span>
+                        <div>
+                            <div class="download-title">PC 버전</div>
+                            <div class="download-subtitle">Windows / Mac</div>
+                        </div>
+                    </button>
+                    <button class="download-btn mobile" onclick="downloadGame('mobile')">
+                        <span class="download-icon">📱</span>
+                        <div>
+                            <div class="download-title">모바일 버전</div>
+                            <div class="download-subtitle">iOS / Android</div>
+                        </div>
+                    </button>
+                    <button class="download-btn web" onclick="downloadGame('web')">
+                        <span class="download-icon">🌐</span>
+                        <div>
+                            <div class="download-title">웹 버전</div>
+                            <div class="download-subtitle">브라우저에서 바로</div>
+                        </div>
+                    </button>
+                </div>
+                <p class="download-note">모든 플랫폼에서 계정 동기화가 지원됩니다</p>
+            </section>
+        </div>
+    </main>
+
+    <!-- 특징 상세 모달 -->
+    <div id="featureModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('feature')">&times;</span>
+            <div id="featureDetails"></div>
+        </div>
+    </div>
+
+    <!-- 스크린샷 모달 -->
+    <div id="screenshotModal" class="modal">
+        <div class="modal-content screenshot-modal">
+            <span class="close" onclick="closeModal('screenshot')">&times;</span>
+            <div id="screenshotDetails"></div>
+        </div>
+    </div>
+
+    <script>
+        // 트레일러 재생
+        function playTrailer() {
+            alert('트레일러를 재생합니다!\n(실제로는 동영상 플레이어가 열립니다)');
+        }
+
+        // 특징 상세 정보 표시
+        function showFeatureDetail(featureType) {
+            const features = {
+                'dice': {
+                    title: '🎲 다양한 주사위',
+                    description: 'River Dice는 6가지의 특수 주사위와 15가지 스킨을 제공합니다.',
+                    details: [
+                        '기본 주사위: 1-6의 숫자',
+                        '럭키 주사위: 높은 확률로 좋은 숫자',
+                        '더블 주사위: 같은 숫자가 나올 확률 증가',
+                        '스킵 주사위: 상대방 턴 건너뛰기',
+                        '부스터 주사위: 점수 2배 효과',
+                        '리버스 주사위: 게임 방향 뒤바꾸기'
+                    ]
+                },
+                'river': {
+                    title: '🌊 강 테마',
+                    description: '12개의 아름다운 강변 맵에서 플레이하세요.',
+                    details: [
+                        '한강 야경: 서울의 아름다운 야경',
+                        '나이아가라: 웅장한 폭포 배경',
+                        '아마존: 신비로운 정글 강',
+                        '세느강: 로맨틱한 파리 배경',
+                        '갠지스강: 신성한 인도 강',
+                        '콜로라도강: 그랜드캐년 협곡'
+                    ]
+                },
+                'realtime': {
+                    title: '⚡ 실시간 플레이',
+                    description: '최대 8명과 함께하는 실시간 멀티플레이어 게임',
+                    details: [
+                        '빠른 매칭: 10초 이내 매칭',
+                        '프라이빗 룸: 친구들과 비공개 게임',
+                        '관전 모드: 다른 플레이어 게임 관전',
+                        '채팅 시스템: 실시간 대화',
+                        '이모티콘: 다양한 감정 표현',
+                        '보이스챗: 음성 대화 지원'
+                    ]
+                },
+                'ranking': {
+                    title: '🏆 랭킹 시스템',
+                    description: '경쟁적인 시즌 리그 시스템으로 실력을 증명하세요',
+                    details: [
+                        '브론즈부터 다이아몬드까지 7개 티어',
+                        '시즌별 리셋 및 보상',
+                        '주간/월간 토너먼트',
+                        '개인 전적 상세 통계',
+                        '리더보드 실시간 업데이트',
+                        '업적 시스템'
+                    ]
+                },
+                'strategy': {
+                    title: '🧠 전략적 플레이',
+                    description: '50가지 이상의 전략 조합으로 깊이 있는 플레이',
+                    details: [
+                        '확률 계산: 수학적 접근',
+                        '심리전: 상대방 패턴 분석',
+                        '위험 관리: 리스크와 보상의 균형',
+                        '타이밍: 적절한 순간 포착',
+                        '자원 관리: 아이템 효율적 사용',
+                        '적응력: 상황별 전략 변경'
+                    ]
+                },
+                'social': {
+                    title: '👥 소셜 기능',
+                    description: '길드 시스템과 커뮤니티로 더욱 재미있게',
+                    details: [
+                        '길드 생성 및 참여',
+                        '길드 대항 토너먼트',
+                        '친구 시스템',
+                        '메시지 및 선물 보내기',
+                        '커뮤니티 게시판',
+                        '라이브 스트리밍'
+                    ]
+                }
+            };
+
+            const feature = features[featureType];
+            if (feature) {
+                const modal = document.getElementById('featureModal');
+                const details = document.getElementById('featureDetails');
+                
+                details.innerHTML = `
+                    <h2>${feature.title}</h2>
+                    <p>${feature.description}</p>
+                    <ul class="feature-details-list">
+                        ${feature.details.map(detail => `<li>${detail}</li>`).join('')}
+                    </ul>
+                `;
+                
+                modal.style.display = 'block';
+            }
+        }
+
+        // 스크린샷 확대
+        function openScreenshot(title) {
+            const modal = document.getElementById('screenshotModal');
+            const details = document.getElementById('screenshotDetails');
+            
+            details.innerHTML = `
+                <h2>${title}</h2>
+                <div class="large-screenshot">
+                    <div class="large-screenshot-placeholder">
+                        <span>${title}</span>
+                    </div>
+                </div>
+                <p>River Dice의 ${title}을 보여주는 고화질 스크린샷입니다.</p>
+            `;
+            
+            modal.style.display = 'block';
+        }
+
+        // 단계 확장
+        function expandStep(stepElement) {
+            const details = stepElement.querySelector('.step-details');
+            const allSteps = document.querySelectorAll('.step');
+            
+            // 다른 단계들 닫기
+            allSteps.forEach(step => {
+                if (step !== stepElement) {
+                    const otherDetails = step.querySelector('.step-details');
+                    if (otherDetails) {
+                        otherDetails.style.display = 'none';
+                        step.classList.remove('expanded');
+                    }
+                }
+            });
+            
+            // 현재 단계 토글
+            if (details.style.display === 'block') {
+                details.style.display = 'none';
+                stepElement.classList.remove('expanded');
+            } else {
+                details.style.display = 'block';
+                stepElement.classList.add('expanded');
+            }
+        }
+
+        // 게임 모드 선택
+        function selectMode(mode) {
+            const modes = {
+                'classic': '클래식 모드를 선택하셨습니다!',
+                'blitz': '블리츠 모드를 선택하셨습니다!',
+                'tournament': '토너먼트 모드를 선택하셨습니다!',
+                'custom': '커스텀 모드를 선택하셨습니다!'
+            };
+            
+            alert(modes[mode] + '\n게임을 시작하려면 플레이 페이지로 이동하세요.');
+        }
+
+        // 게임 다운로드
+        function downloadGame(platform) {
+            const platforms = {
+                'pc': 'PC 버전 다운로드를 시작합니다...',
+                'mobile': '모바일 앱스토어로 이동합니다...',
+                'web': '웹 버전으로 바로 이동합니다...'
+            };
+            
+            alert(platforms[platform]);
+            
+            if (platform === 'web') {
+                location.href = 'game-play.html';
+            }
+        }
+
+        // 모달 닫기
+        function closeModal(type) {
+            document.getElementById(type + 'Modal').style.display = 'none';
+        }
+
+        // 모달 외부 클릭시 닫기
+        window.onclick = function(event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        }
+
+        // 페이지 로드시 애니메이션
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.feature-card, .mode-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>

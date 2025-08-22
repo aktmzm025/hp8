@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>갤러리 - River Dice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <nav class="nav-center">
+                <a href="game-play.html">게임 플레이</a>
+                <a href="game-intro.html">게임 소개</a>
+                <a href="gallery.html">자료실</a>
+                <a href="index.html">
+                    <img src="img/KakaoTalk_20250724_174131534_01.png" alt="River Dice 홈페이지로 이동" class="logo">
+                </a>
+                <a href="community.html">커뮤니티</a>
+                <a href="customer-service.html">고객센터</a>
+                <a href="store.html">스토어</a>
+            </nav>
+            <div class="auth-links">
+                <a href="signup.html">회원가입</a>
+                <a href="login.html">로그인</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="banner-image">
+            <div class="banner-content">
+                <h1>자료실</h1>
+                <p>게임보드와 배경 이미지를 확인해보세요</p>
+            </div>
+        </div>
+
+        <div class="gallery-controls mb-4">
+            <div class="form-group" style="margin-bottom: 0;">
+                <input type="text" id="gallerySearch" placeholder="이미지를 검색하세요...">
+            </div>
+            <div class="flex-center" style="gap: 10px; flex-wrap: wrap;">
+                <button class="category-btn active" data-category="all">전체</button>
+                <button class="category-btn" data-category="gameboard">게임보드</button>
+                <button class="category-btn" data-category="background">배경</button>
+                <button class="category-btn" data-category="dice">주사위</button>
+                <button class="category-btn" data-category="themes">테마</button>
+            </div>
+        </div>
+
+        <section class="mb-4" id="gameboardSection">
+            <h2>게임보드</h2>
+            <div class="product-grid" id="gameboardGrid"></div>
+        </section>
+
+        <section class="mb-4" id="backgroundSection">
+            <h2>배경</h2>
+            <div class="grid-2" id="backgroundGrid"></div>
+        </section>
+
+        <section class="card mb-4">
+            <h2 class="text-center mb-3">🔥 인기 이미지</h2>
+            <div class="grid-3" id="popularGrid"></div>
+        </section>
+
+        <section class="card">
+            <h2 class="text-center mb-3">이미지 업로드</h2>
+            <div class="upload-area" onclick="Utils.$('#fileInput').click()">
+                <div class="text-center">
+                    <div style="font-size: 48px; margin-bottom: 15px;">📷</div>
+                    <p>클릭하여 이미지를 업로드하세요</p>
+                    <small class="text-secondary">JPG, PNG, GIF (최대 5MB)</small>
+                </div>
+            </div>
+            <input type="file" id="fileInput" accept="image/*" style="display: none;">
+        </section>
+    </main>
+
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="imageDetails"></div>
+        </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script>
+        // 갤러리 데이터 (압축됨)
+        const galleryData = {
+            gameboards: [
+                { name: '클래식 게임보드', icon: '🎯', views: 1234, likes: 89 },
+                { name: '모던 게임보드', icon: '🎨', views: 987, likes: 67 },
+                { name: '골드 게임보드', icon: '✨', views: 2156, likes: 156 },
+                { name: '네온 게임보드', icon: '💫', views: 1567, likes: 123 },
+                { name: '빈티지 게임보드', icon: '🏛️', views: 892, likes: 78 },
+                { name: '미래형 게임보드', icon: '🚀', views: 1789, likes: 134 },
+                { name: '자연 테마 게임보드', icon: '🌿', views: 1456, likes: 112 },
+                { name: '크리스탈 게임보드', icon: '💎', views: 2234, likes: 189 }
+            ],
+            backgrounds: [
+                { name: '강변 풍경', icon: '🏞️', views: 3456, likes: 278 },
+                { name: '산악 지형', icon: '🏔️', views: 2789, likes: 234 },
+                { name: '도시 야경', icon: '🌃', views: 4123, likes: 356 },
+                { name: '우주 공간', icon: '🌌', views: 5234, likes: 445 }
+            ],
+            popular: [
+                { name: '전설의 게임보드', icon: '👑', views: 15678, likes: 1234, badge: 'HOT' },
+                { name: '드래곤 배경', icon: '🐉', views: 12456, likes: 987, badge: 'HOT' },
+                { name: '다이아몬드 주사위', icon: '💎', views: 18234, likes: 1567, badge: 'HOT' }
+            ]
+        };
+
+        // 갤러리 클래스 (압축됨)
+        class Gallery {
+            static init() {
+                this.renderAll();
+                this.bindEvents();
+            }
+
+            static renderAll() {
+                this.renderGameboards();
+                this.renderBackgrounds();
+                this.renderPopular();
+            }
+
+            static renderGameboards() {
+                const grid = Utils.$('#gameboardGrid');
+                grid.innerHTML = galleryData.gameboards.map(item => `
+                    <div class="gallery-item" data-category="gameboard" onclick="Gallery.openModal('${item.name}', 'gameboard')">
+                        <div class="product-image">
+                            <div class="image-overlay">
+                                <span>${item.icon} ${item.name}</span>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">${item.name}</div>
+                            <div class="product-rating">👁️ ${Utils.formatNumber(item.views)} | 💖 ${item.likes}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            static renderBackgrounds() {
+                const grid = Utils.$('#backgroundGrid');
+                grid.innerHTML = galleryData.backgrounds.map(item => `
+                    <div class="gallery-item" data-category="background" onclick="Gallery.openModal('${item.name}', 'background')">
+                        <div class="product-image" style="height: 300px;">
+                            <div class="image-overlay">
+                                <span>${item.icon} ${item.name}</span>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">${item.name}</div>
+                            <div class="product-rating">👁️ ${Utils.formatNumber(item.views)} | 💖 ${item.likes}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            static renderPopular() {
+                const grid = Utils.$('#popularGrid');
+                grid.innerHTML = galleryData.popular.map(item => `
+                    <div class="gallery-item" onclick="Gallery.openModal('${item.name}', 'popular')">
+                        <div class="product-image">
+                            <div class="product-badge hot">${item.badge}</div>
+                            <div class="image-overlay">
+                                <span>${item.icon} ${item.name}</span>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-name">${item.name}</div>
+                            <div class="product-rating">👁️ ${Utils.formatNumber(item.views)} | 💖 ${Utils.formatNumber(item.likes)}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            static bindEvents() {
+                Events.delegate(document, '.category-btn', 'click', this.handleFilter);
+                Events.on(Utils.$('#gallerySearch'), 'input', this.handleSearch);
+                Events.on(Utils.$('#fileInput'), 'change', this.handleUpload);
+            }
+
+            static handleFilter() {
+                Utils.$$('.category-btn').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.dataset.category;
+                const sections = Utils.$$('section[id$="Section"]');
+                
+                if (category === 'all') {
+                    sections.forEach(section => section.style.display = 'block');
+                } else {
+                    sections.forEach(section => {
+                        section.style.display = section.id.includes(category) ? 'block' : 'none';
+                    });
+                }
+            }
+
+            static handleSearch() {
+                const searchTerm = this.value.toLowerCase();
+                const items = Utils.$$('.gallery-item');
+                
+                items.forEach(item => {
+                    const title = item.querySelector('.product-name').textContent.toLowerCase();
+                    item.style.display = title.includes(searchTerm) ? 'block' : 'none';
+                });
+            }
+
+            static handleUpload(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                if (file.size > 5 * 1024 * 1024) {
+                    Notification.error('파일 크기는 5MB를 초과할 수 없습니다.');
+                    return;
+                }
+                
+                Loading.show('업로드 중...');
+                setTimeout(() => {
+                    Loading.hide();
+                    Notification.success(`${file.name} 파일이 업로드되었습니다!\n검토 후 갤러리에 추가됩니다.`);
+                    e.target.value = '';
+                }, 2000);
+            }
+
+            static openModal(title, category) {
+                const categoryNames = {
+                    'gameboard': '게임보드',
+                    'background': '배경',
+                    'dice': '주사위',
+                    'popular': '인기 이미지'
+                };
+                
+                const content = `
+                    <div class="flex" style="gap: 30px;">
+                        <div class="product-image" style="width: 300px; height: 300px; flex-shrink: 0;">
+                            <span style="font-size: 24px;">${title}</span>
+                        </div>
+                        <div style="flex: 1;">
+                            <h2 class="mb-2">${title}</h2>
+                            <div class="mb-2 text-secondary">카테고리: ${categoryNames[category] || '기타'}</div>
+                            <div class="flex mb-3" style="gap: 20px;">
+                                <span>👁️ ${Utils.formatNumber(Utils.random(1000, 5000))}</span>
+                                <span>💖 ${Utils.random(50, 500)}</span>
+                                <span>💬 ${Utils.random(10, 100)}</span>
+                            </div>
+                            <p class="mb-3 text-secondary">${title}은(는) River Dice 게임을 더욱 흥미롭게 만들어주는 고품질 콘텐츠입니다.</p>
+                            <div class="flex mb-3" style="gap: 15px;">
+                                <button class="btn-primary" onclick="Gallery.downloadImage('${title}')">다운로드</button>
+                                <button class="btn-secondary" onclick="Gallery.likeImage('${title}')">💖 좋아요</button>
+                                <button class="btn-secondary" onclick="Gallery.shareImage('${title}')">📤 공유</button>
+                            </div>
+                            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                                <span class="badge" style="background: var(--primary); color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px;">#${category}</span>
+                                <span class="badge" style="background: var(--primary); color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px;">#riverdice</span>
+                                <span class="badge" style="background: var(--primary); color: white; padding: 4px 8px; border-radius: 12px; font-size: 12px;">#게임</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                Modal.open('imageModal', content);
+            }
+
+            static downloadImage(title) {
+                Notification.success(`${title} 이미지 다운로드를 시작합니다.`);
+                Modal.close();
+            }
+
+            static likeImage(title) {
+                Notification.success(`${title}에 좋아요를 누르셨습니다!`);
+            }
+
+            static shareImage(title) {
+                if (navigator.share) {
+                    navigator.share({
+                        title: title,
+                        text: `River Dice ${title}을 확인해보세요!`,
+                        url: window.location.href
+                    });
+                } else {
+                    Notification.success('공유 링크가 클립보드에 복사되었습니다.');
+                }
+            }
+        }
+
+        // CSS 추가 (갤러리 전용)
+        if (!document.querySelector('#gallery-styles')) {
+            const style = document.createElement('style');
+            style.id = 'gallery-styles';
+            style.textContent = `
+            .gallery-controls { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+            .gallery-item { background: var(--bg-white); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow); transition: var(--transition); cursor: pointer; }
+            .gallery-item:hover { transform: translateY(-5px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+            .image-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); color: white; display: flex; align-items: center; justify-content: center; opacity: 0; transition: var(--transition); }
+            .gallery-item:hover .image-overlay { opacity: 1; }
+            .upload-area { border: 2px dashed var(--border); border-radius: var(--radius-lg); padding: 40px; cursor: pointer; transition: var(--transition); }
+            .upload-area:hover { border-color: var(--primary); background: var(--bg-light); }
+            `;
+            document.head.appendChild(style);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => Gallery.init());
+    </script>
+</body>
+</html>

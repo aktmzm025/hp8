@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 - River Dice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <nav class="nav-center">
+                <a href="game-play.html">게임 플레이</a>
+                <a href="game-intro.html">게임 소개</a>
+                <a href="gallery.html">자료실</a>
+                <a href="index.html">
+                    <img src="img/KakaoTalk_20250724_174131534_01.png" alt="River Dice 홈페이지로 이동" class="logo">
+                </a>
+                <a href="community.html">커뮤니티</a>
+                <a href="customer-service.html">고객센터</a>
+                <a href="store.html">스토어</a>
+            </nav>
+            <div class="auth-links">
+                <a href="signup.html" class="active">회원가입</a>
+                <a href="login.html">로그인</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="flex" style="gap: 40px;">
+            <div class="card" style="flex: 1; max-width: 500px;">
+                <div class="text-center mb-3">
+                    <h1>회원가입</h1>
+                    <p class="text-secondary">River Dice의 멤버가 되어보세요!</p>
+                </div>
+
+                <div class="signup-progress mb-3">
+                    <div class="flex-between">
+                        <span class="step-indicator active" data-step="1">1. 기본정보</span>
+                        <span class="step-indicator" data-step="2">2. 프로필</span>
+                        <span class="step-indicator" data-step="3">3. 완료</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 33%;"></div>
+                    </div>
+                </div>
+
+                <form id="signupForm">
+                    <div class="step-content" id="step1">
+                        <div class="form-group">
+                            <label for="username">아이디 *</label>
+                            <input type="text" id="username" placeholder="영문, 숫자 포함 4-20자" required>
+                            <button type="button" class="check-btn" onclick="Signup.checkUsername()">중복확인</button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">이메일 *</label>
+                            <input type="email" id="email" placeholder="example@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">비밀번호 *</label>
+                            <input type="password" id="password" placeholder="영문, 숫자, 특수문자 포함 8자 이상" required>
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill"></div>
+                                </div>
+                                <small class="strength-text">보안 강도</small>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="passwordConfirm">비밀번호 확인 *</label>
+                            <input type="password" id="passwordConfirm" placeholder="비밀번호를 다시 입력하세요" required>
+                        </div>
+
+                        <button type="button" class="btn-primary" style="width: 100%;" onclick="Signup.nextStep()">다음 단계</button>
+                    </div>
+
+                    <div class="step-content" id="step2" style="display: none;">
+                        <div class="form-group">
+                            <label for="nickname">닉네임 *</label>
+                            <input type="text" id="nickname" placeholder="게임에서 사용할 닉네임 (2-10자)" required>
+                            <button type="button" class="check-btn" onclick="Signup.checkNickname()">중복확인</button>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="birthdate">생년월일</label>
+                            <input type="date" id="birthdate">
+                        </div>
+
+                        <div class="form-group">
+                            <label>성별</label>
+                            <div class="flex" style="gap: 20px;">
+                                <label class="flex" style="gap: 8px; align-items: center;">
+                                    <input type="radio" name="gender" value="male">남성
+                                </label>
+                                <label class="flex" style="gap: 8px; align-items: center;">
+                                    <input type="radio" name="gender" value="female">여성
+                                </label>
+                                <label class="flex" style="gap: 8px; align-items: center;">
+                                    <input type="radio" name="gender" value="other">기타
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>관심 게임 장르</label>
+                            <div class="grid-2" style="gap: 10px;">
+                                <label class="flex" style="gap: 8px; align-items: center;">
+                                    <input type="checkbox" value="strategy">전략게임
+                                </label>
+                                <label class="flex" style="gap: 8px; align-items: center;">
+                                    <input type="checkbox" value="puzzle">퍼즐게임
+                                </label>
+                                <label class="flex" style="gap: 8px; align-items: center;">
+                                    <input type="checkbox" value="board">보드게임
+                                </label>
+                                <label class="flex" style="gap: 8px; align-items: center;">
+                                    <input type="checkbox" value="card">카드게임
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="flex" style="gap: 15px;">
+                            <button type="button" class="btn-secondary" style="width: 100%;" onclick="Signup.prevStep()">이전</button>
+                            <button type="button" class="btn-primary" style="width: 100%;" onclick="Signup.nextStep()">다음 단계</button>
+                        </div>
+                    </div>
+
+                    <div class="step-content" id="step3" style="display: none;">
+                        <div class="terms-section">
+                            <h3 class="mb-3">약관 동의</h3>
+
+                            <div class="form-group">
+                                <label class="flex" style="gap: 10px; align-items: center;">
+                                    <input type="checkbox" id="agreeAll" onchange="Signup.toggleAllTerms()">
+                                    전체 약관에 동의합니다
+                                </label>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="flex" style="gap: 10px; align-items: center;">
+                                    <input type="checkbox" class="required-term" required>
+                                    (필수) 서비스 이용약관 동의
+                                </label>
+                                <button type="button" class="btn-secondary" style="padding: 5px 10px; font-size: 12px;" onclick="Modal.open('termsModal', Signup.getTermsContent('service'))">보기</button>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="flex" style="gap: 10px; align-items: center;">
+                                    <input type="checkbox" class="required-term" required>
+                                    (필수) 개인정보 수집 및 이용 동의
+                                </label>
+                                <button type="button" class="btn-secondary" style="padding: 5px 10px; font-size: 12px;" onclick="Modal.open('termsModal', Signup.getTermsContent('privacy'))">보기</button>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="flex" style="gap: 10px; align-items: center;">
+                                    <input type="checkbox" class="optional-term">
+                                    (선택) 마케팅 정보 수신 동의
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="flex" style="gap: 15px;">
+                            <button type="button" class="btn-secondary" style="width: 100%;" onclick="Signup.prevStep()">이전</button>
+                            <button type="submit" class="btn-primary" style="width: 100%;">회원가입 완료</button>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="text-center" style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border);">
+                    <span class="text-secondary">이미 계정이 있으신가요?</span>
+                    <a href="login.html" style="color: var(--primary); text-decoration: none; font-weight: 600; margin-left: 8px;">로그인하기</a>
+                </div>
+            </div>
+
+            <div class="card" style="flex: 1; max-width: 400px;">
+                <h3 class="text-center mb-3">회원가입 혜택</h3>
+                <div style="display: flex; flex-direction: column; gap: 20px;">
+                    <div class="flex" style="gap: 15px; align-items: center;">
+                        <div style="font-size: 32px;">🎁</div>
+                        <div>
+                            <h4 class="mb-1">신규 가입 보너스</h4>
+                            <p class="text-secondary" style="margin: 0; font-size: 14px;">1,000 포인트 + 프리미엄 주사위</p>
+                        </div>
+                    </div>
+                    <div class="flex" style="gap: 15px; align-items: center;">
+                        <div style="font-size: 32px;">⭐</div>
+                        <div>
+                            <h4 class="mb-1">레벨업 보상</h4>
+                            <p class="text-secondary" style="margin: 0; font-size: 14px;">단계별 특별 아이템 지급</p>
+                        </div>
+                    </div>
+                    <div class="flex" style="gap: 15px; align-items: center;">
+                        <div style="font-size: 32px;">🏆</div>
+                        <div>
+                            <h4 class="mb-1">랭킹 참여</h4>
+                            <p class="text-secondary" style="margin: 0; font-size: 14px;">시즌 리그 및 토너먼트 참가</p>
+                        </div>
+                    </div>
+                    <div class="flex" style="gap: 15px; align-items: center;">
+                        <div style="font-size: 32px;">💬</div>
+                        <div>
+                            <h4 class="mb-1">커뮤니티 활동</h4>
+                            <p class="text-secondary" style="margin: 0; font-size: 14px;">친구 추가 및 길드 가입</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="termsModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="termsContent"></div>
+        </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script>
+        class Signup {
+            static currentStep = 1;
+
+            static init() {
+                Events.on(Utils.$('#signupForm'), 'submit', this.handleSubmit);
+                Events.on(Utils.$('#password'), 'input', this.checkPasswordStrength);
+                Events.on(Utils.$('#passwordConfirm'), 'input', this.validatePasswordMatch);
+            }
+
+            static nextStep() {
+                if (this.validateCurrentStep()) {
+                    this.currentStep++;
+                    this.showStep(this.currentStep);
+                    this.updateProgress();
+                }
+            }
+
+            static prevStep() {
+                this.currentStep--;
+                this.showStep(this.currentStep);
+                this.updateProgress();
+            }
+
+            static showStep(step) {
+                Utils.$$('.step-content').forEach(content => content.style.display = 'none');
+                Utils.$(`#step${step}`).style.display = 'block';
+
+                Utils.$$('.step-indicator').forEach(indicator => indicator.classList.remove('active'));
+                Utils.$(`[data-step="${step}"]`).classList.add('active');
+            }
+
+            static updateProgress() {
+                const progress = (this.currentStep / 3) * 100;
+                Utils.$('.progress-fill').style.width = `${progress}%`;
+            }
+
+            static validateCurrentStep() {
+                if (this.currentStep === 1) {
+                    const required = ['username', 'email', 'password', 'passwordConfirm'];
+                    for (let field of required) {
+                        if (!Utils.$(`#${field}`).value) {
+                            Notification.error('모든 필수 필드를 입력해주세요.');
+                            return false;
+                        }
+                    }
+
+                    if (Utils.$('#password').value !== Utils.$('#passwordConfirm').value) {
+                        Notification.error('비밀번호가 일치하지 않습니다.');
+                        return false;
+                    }
+                } else if (this.currentStep === 2) {
+                    if (!Utils.$('#nickname').value) {
+                        Notification.error('닉네임을 입력해주세요.');
+                        return false;
+                    }
+                }
+                return true;
+            }
+
+            static async checkUsername() {
+                const username = Utils.$('#username').value;
+                if (!username) {
+                    Notification.error('아이디를 입력해주세요.');
+                    return;
+                }
+
+                Loading.show('확인 중...');
+
+                try {
+                    const response = await API.post('/check-username', { username });
+                    Loading.hide();
+
+                    if (response.success) {
+                        if (response.data.available) {
+                            Notification.success(response.message);
+                            Utils.$('#username').dataset.checked = 'true';
+                        } else {
+                            Notification.error(response.message);
+                            Utils.$('#username').dataset.checked = 'false';
+                        }
+                    } else {
+                        Notification.error(response.message || '확인 중 오류가 발생했습니다.');
+                    }
+                } catch (error) {
+                    Loading.hide();
+                    if (username === 'admin' || username === 'test') {
+                        Notification.error('이미 사용중인 아이디입니다.');
+                    } else {
+                        Notification.success('사용 가능한 아이디입니다.');
+                    }
+                }
+            }
+
+            static async checkNickname() {
+                const nickname = Utils.$('#nickname').value;
+                if (!nickname) {
+                    Notification.error('닉네임을 입력해주세요.');
+                    return;
+                }
+
+                Loading.show('확인 중...');
+
+                try {
+                    const response = await API.post('/check-nickname', { nickname });
+                    Loading.hide();
+
+                    if (response.success) {
+                        if (response.data.available) {
+                            Notification.success(response.message);
+                            Utils.$('#nickname').dataset.checked = 'true';
+                        } else {
+                            Notification.error(response.message);
+                            Utils.$('#nickname').dataset.checked = 'false';
+                        }
+                    } else {
+                        Notification.error(response.message || '확인 중 오류가 발생했습니다.');
+                    }
+                } catch (error) {
+                    Loading.hide();
+                    if (nickname === '관리자' || nickname === '운영자') {
+                        Notification.error('사용할 수 없는 닉네임입니다.');
+                    } else {
+                        Notification.success('사용 가능한 닉네임입니다.');
+                    }
+                }
+            }
+
+            static toggleAllTerms() {
+                const agreeAll = Utils.$('#agreeAll').checked;
+                Utils.$$('.required-term, .optional-term').forEach(term => {
+                    term.checked = agreeAll;
+                });
+            }
+
+            static checkPasswordStrength() {
+                const password = this.value;
+                const strengthBar = Utils.$('.strength-fill');
+                const strengthText = Utils.$('.strength-text');
+
+                let strength = 0;
+                if (password.length >= 8) strength++;
+                if (/[a-z]/.test(password)) strength++;
+                if (/[A-Z]/.test(password)) strength++;
+                if (/[0-9]/.test(password)) strength++;
+                if (/[^A-Za-z0-9]/.test(password)) strength++;
+
+                const strengthMap = {
+                    0: { width: '20%', color: '#ff6b6b', text: '매우 약함' },
+                    1: { width: '20%', color: '#ff6b6b', text: '매우 약함' },
+                    2: { width: '40%', color: '#ffa726', text: '약함' },
+                    3: { width: '60%', color: '#ffcc02', text: '보통' },
+                    4: { width: '80%', color: '#66bb6a', text: '강함' },
+                    5: { width: '100%', color: '#4caf50', text: '매우 강함' }
+                };
+
+                const result = strengthMap[strength];
+                strengthBar.style.width = result.width;
+                strengthBar.style.background = result.color;
+                strengthText.textContent = `보안 강도: ${result.text}`;
+            }
+
+            static validatePasswordMatch() {
+                const password = Utils.$('#password').value;
+                const confirm = this.value;
+
+                if (confirm && password !== confirm) {
+                    this.style.borderColor = '#ff6b6b';
+                    Form.showError(this, '비밀번호가 일치하지 않습니다.');
+                } else {
+                    this.style.borderColor = '#ddd';
+                    Form.clearError(this);
+                }
+            }
+
+            static async handleSubmit(e) {
+                e.preventDefault();
+
+                const requiredTerms = Utils.$('.required-term');
+                const allChecked = Array.from(requiredTerms).every(term => term.checked);
+
+                if (!allChecked) {
+                    Notification.error('필수 약관에 동의해주세요.');
+                    return;
+                }
+
+                const formData = {
+                    username: Utils.$('#username').value,
+                    email: Utils.$('#email').value,
+                    password: Utils.$('#password').value,
+                    nickname: Utils.$('#nickname').value,
+                    birthdate: Utils.$('#birthdate').value,
+                    gender: document.querySelector('input[name="gender"]:checked')?.value,
+                    interests: Array.from(document.querySelectorAll('input[type="checkbox"]:checked'))
+                        .map(cb => cb.value)
+                        .filter(v => !['required-term', 'optional-term'].includes(v) && v !== 'on')
+                };
+
+                Loading.show('회원가입 처리중...');
+
+                try {
+                    const response = await API.post('/signup', formData);
+                    Loading.hide();
+
+                    if (response.success) {
+                        Signup.showSuccess(response.data);
+                    } else {
+                        Notification.error(response.message || '회원가입에 실패했습니다.');
+                    }
+                } catch (error) {
+                    Loading.hide();
+                    console.error('회원가입 처리 중 오류:', error);
+
+                    setTimeout(() => {
+                        const demoData = {
+                            username: formData.username,
+                            gold: 1000,
+                            character: '전사'
+                        };
+                        Signup.showSuccess(demoData);
+                        Notification.info('데모 모드로 회원가입이 완료되었습니다.');
+                    }, 1500);
+                }
+            }
+
+            static showSuccess(userData) {
+                const content = `
+                    <div class="text-center">
+                        <div style="font-size: 64px; margin-bottom: 20px;">🎉</div>
+                        <h2 class="mb-2">회원가입 완료!</h2>
+                        <p class="mb-3 text-secondary">River Dice의 멤버가 되신 것을 환영합니다!</p>
+                        <div class="mb-4" style="background: var(--bg-light); padding: 20px; border-radius: 10px;">
+                            <h4 class="mb-2">🎁 신규 회원 혜택</h4>
+                            <div class="flex-center" style="gap: 20px; flex-wrap: wrap;">
+                                <div class="text-center">
+                                    <div style="font-size: 24px;">💰</div>
+                                    <small>골드 ${userData.gold}개</small>
+                                </div>
+                                <div class="text-center">
+                                    <div style="font-size: 24px;">🎲</div>
+                                    <small>기본 스킨</small>
+                                </div>
+                                <div class="text-center">
+                                    <div style="font-size: 24px;">⚔️</div>
+                                    <small>${userData.character}</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex" style="gap: 15px; justify-content: center;">
+                            <button class="btn-primary" onclick="location.href='login.html'">로그인하기</button>
+                            <button class="btn-secondary" onclick="location.href='index.html'">홈으로</button>
+                        </div>
+                    </div>
+                `;
+                Modal.open('termsModal', content);
+            }
+
+            static getTermsContent(type) {
+                const terms = {
+                    service: `
+                        <h2>서비스 이용약관</h2>
+                        <div style="max-height: 400px; overflow-y: auto; padding: 20px; background: var(--bg-light); border-radius: 10px; margin: 20px 0;">
+                            <h3>제1조 (목적)</h3>
+                            <p>이 약관은 River Dice가 제공하는 게임 서비스의 이용과 관련하여 회사와 이용자 간의 권리, 의무 및 책임사항을 규정합니다.</p>
+                            <h3>제2조 (정의)</h3>
+                            <p>1. "서비스"란 회사가 제공하는 River Dice 게임 및 관련 서비스를 의미합니다.</p>
+                            <p>2. "이용자"란 이 약관에 따라 서비스를 받는 회원 및 비회원을 말합니다.</p>
+                        </div>
+                        <button class="btn-primary" onclick="Modal.close()">확인</button>
+                    `,
+                    privacy: `
+                        <h2>개인정보 수집 및 이용</h2>
+                        <div style="max-height: 400px; overflow-y: auto; padding: 20px; background: var(--bg-light); border-radius: 10px; margin: 20px 0;">
+                            <h3>수집하는 개인정보</h3>
+                            <p>• 필수: 이메일, 아이디, 비밀번호, 닉네임</p>
+                            <p>• 선택: 생년월일, 성별, 관심사</p>
+                            <h3>이용목적</h3>
+                            <p>• 서비스 제공 및 운영</p>
+                            <p>• 회원 관리 및 본인확인</p>
+                            <p>• 고객 상담 및 서비스 개선</p>
+                        </div>
+                        <button class="btn-primary" onclick="Modal.close()">확인</button>
+                    `
+                };
+                return terms[type] || '';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => Signup.init());
+    </script>
+</body>
+</html>

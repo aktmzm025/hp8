@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>River Dice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">본문으로 바로가기</a>
+    
+    <header class="header">
+        <div class="nav-container">
+            <nav class="nav-center">
+                <a href="game-play.html">게임 플레이</a>
+                <a href="game-intro.html">게임 소개</a>
+                <a href="gallery.html">자료실</a>
+                <a href="index.html">
+                    <img src="img/KakaoTalk_20250724_174131534_01.png" alt="River Dice 홈페이지로 이동" class="logo">
+                </a>
+                <a href="community.html">커뮤니티</a>
+                <a href="customer-service.html">고객센터</a>
+                <a href="store.html">스토어</a>
+            </nav>
+            <div class="auth-links">
+                <a href="signup.html">회원가입</a>
+                <a href="login.html">로그인</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content" id="main-content">
+        <div class="banner-image">
+            <div class="banner-content">
+                <h1>River Dice에 오신 것을 환영합니다!</h1>
+                <p>전략과 운이 만나는 흥미진진한 주사위 게임</p>
+                <button class="banner-btn" onclick="location.href='game-play.html'">지금 플레이하기</button>
+            </div>
+        </div>
+
+        <section class="mb-4">
+            <h2 class="text-center mb-3">인기 상품</h2>
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+
+        <div class="pagination">
+            <a href="#" class="prev" onclick="changePage(-1)">‹</a>
+            <span id="pageNumbers"></span>
+            <a href="#" class="next" onclick="changePage(1)">›</a>
+        </div>
+
+        <section class="card mb-4">
+            <h2 class="text-center mb-3">최신 소식</h2>
+            <div class="grid-3" id="newsGrid"></div>
+        </section>
+    </main>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="productDetails"></div>
+        </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script>
+        // 상품 데이터 (압축됨)
+        const products = [
+            { name: '골드 주사위 세트', price: 15000, badge: '인기', rating: 127 },
+            { name: '실버 주사위 세트', price: 12000, badge: '신상', rating: 89 },
+            { name: '브론즈 주사위 세트', price: 8000, originalPrice: 10000, badge: '할인', rating: 64 },
+            { name: '특별 테마팩', price: 20000, badge: '프리미엄', rating: 203 },
+            { name: '럭키 부스터', price: 5000, rating: 45 },
+            { name: '파워 업그레이드', price: 7500, rating: 32 },
+            { name: '시즌 패스', price: 25000, badge: '한정', rating: 156 },
+            { name: '스타터 팩', price: 15000, badge: '추천', rating: 98 },
+            { name: '컬렉터 에디션', price: 50000, badge: '독점', rating: 78 },
+            { name: '이벤트 패키지', price: 18000, badge: '이벤트', rating: 123 },
+            { name: '베이직 세트', price: 6000, rating: 28 },
+            { name: '프로 게이머 팩', price: 35000, badge: '프로', rating: 89 }
+        ];
+
+        // 뉴스 데이터 (압축됨)
+        const news = [
+            { title: '새로운 주사위 테마 출시!', date: '2025.01.30', content: '환상적인 새로운 주사위 테마가 출시되었습니다.' },
+            { title: '시즌 2 업데이트 예정', date: '2025.01.28', content: '곧 출시될 시즌 2 업데이트의 새로운 기능들을 확인해보세요.' },
+            { title: '주간 이벤트 진행중', date: '2025.01.25', content: '이번 주 특별 이벤트에 참여하고 풍성한 보상을 받아가세요!' }
+        ];
+
+        let currentPage = 1;
+        const itemsPerPage = 8;
+
+        // 상품 렌더링 (압축됨)
+        function renderProducts() {
+            const grid = Utils.$('#productGrid');
+            const start = (currentPage - 1) * itemsPerPage;
+            const end = start + itemsPerPage;
+            const pageProducts = products.slice(start, end);
+
+            grid.innerHTML = pageProducts.map(product => `
+                <div class="product-item" onclick="showProductDetail('${product.name}', ${product.price})">
+                    <div class="product-image">
+                        ${product.badge ? `<div class="product-badge ${product.badge}">${product.badge}</div>` : ''}
+                        <span>🎲 ${product.name}</span>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-name">${product.name}</div>
+                        <div class="product-price">
+                            ${Utils.formatNumber(product.price)}원
+                            ${product.originalPrice ? `<span class="original-price">${Utils.formatNumber(product.originalPrice)}원</span>` : ''}
+                        </div>
+                        <div class="product-rating">⭐⭐⭐⭐⭐ (${product.rating})</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 뉴스 렌더링 (압축됨)
+        function renderNews() {
+            const grid = Utils.$('#newsGrid');
+            grid.innerHTML = news.map(item => `
+                <article class="card">
+                    <div class="text-secondary mb-1" style="font-size: 12px;">${item.date}</div>
+                    <h3 class="mb-1">${item.title}</h3>
+                    <p class="text-secondary">${item.content}</p>
+                    <a href="news.html" style="color: var(--primary); text-decoration: none; font-weight: 600;">자세히 보기</a>
+                </article>
+            `).join('');
+        }
+
+        // 페이지네이션 렌더링 (압축됨)
+        function renderPagination() {
+            const totalPages = Math.ceil(products.length / itemsPerPage);
+            const pageNumbers = Utils.$('#pageNumbers');
+            
+            let pages = '';
+            for (let i = 1; i <= totalPages; i++) {
+                pages += `<a href="#" class="page-num ${i === currentPage ? 'active' : ''}" data-page="${i}">${i}</a>`;
+            }
+            pageNumbers.innerHTML = pages;
+
+            Utils.$$('.page-num').forEach(page => {
+                Events.on(page, 'click', function(e) {
+                    e.preventDefault();
+                    currentPage = parseInt(this.dataset.page);
+                    renderProducts();
+                    renderPagination();
+                });
+            });
+        }
+
+        // 페이지 변경 (압축됨)
+        function changePage(direction) {
+            const totalPages = Math.ceil(products.length / itemsPerPage);
+            currentPage += direction;
+            
+            if (currentPage < 1) currentPage = 1;
+            if (currentPage > totalPages) currentPage = totalPages;
+            
+            renderProducts();
+            renderPagination();
+        }
+
+        // 상품 상세 정보 표시 (압축됨)
+        function showProductDetail(name, price) {
+            const product = products.find(p => p.name === name);
+            if (!product) return;
+
+            const content = `
+                <h2>${name}</h2>
+                <div class="flex" style="gap: 30px; margin-top: 20px;">
+                    <div style="width: 200px; height: 200px; background: linear-gradient(45deg, var(--primary), var(--secondary)); border-radius: var(--radius-lg); display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                        ${name}
+                    </div>
+                    <div style="flex: 1;">
+                        <p style="font-size: 24px; font-weight: bold; color: var(--primary); margin-bottom: 10px;">
+                            ${Utils.formatNumber(price)}원
+                            ${product.originalPrice ? `<span style="font-size: 16px; color: var(--text-light); text-decoration: line-through; margin-left: 8px;">${Utils.formatNumber(product.originalPrice)}원</span>` : ''}
+                        </p>
+                        <div style="margin-bottom: 20px;">⭐⭐⭐⭐⭐ (평점 4.8)</div>
+                        <p style="line-height: 1.6; color: var(--text-secondary); margin-bottom: 20px;">
+                            이 상품은 River Dice 게임을 더욱 재미있게 만들어줍니다. 
+                            고품질의 재료로 제작되었으며, 게임 경험을 한층 업그레이드해드립니다.
+                        </p>
+                        <div style="margin-bottom: 30px;">
+                            <h4 style="margin-bottom: 10px;">주요 특징:</h4>
+                            <ul style="line-height: 1.6; color: var(--text-secondary);">
+                                <li>프리미엄 품질의 재료</li>
+                                <li>독특한 디자인</li>
+                                <li>게임 밸런스 최적화</li>
+                                <li>내구성이 뛰어남</li>
+                            </ul>
+                        </div>
+                        <div style="display: flex; gap: 15px;">
+                            <button class="btn-primary" onclick="addToCart('${name}', ${price})">장바구니 담기</button>
+                            <button class="btn-secondary" onclick="buyNow('${name}', ${price})">바로 구매</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            Modal.open('productModal', content);
+        }
+
+        // 장바구니 추가
+        function addToCart(name, price) {
+            Notification.success(`${name}이(가) 장바구니에 추가되었습니다!`);
+            Modal.close();
+        }
+
+        // 바로 구매
+        function buyNow(name, price) {
+            Notification.info(`${name} 구매 페이지로 이동합니다.`);
+            Modal.close();
+        }
+
+        // 초기화
+        document.addEventListener('DOMContentLoaded', function() {
+            renderProducts();
+            renderNews();
+            renderPagination();
+        });
+    </script>
+</body>
+</html>

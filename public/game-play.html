@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>게임 플레이 - River Dice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <nav class="nav-center">
+                <a href="game-play.html">게임 플레이</a>
+                <a href="game-intro.html">게임 소개</a>
+                <a href="gallery.html">자료실</a>
+                <a href="index.html">
+                    <img src="img/KakaoTalk_20250724_174131534_01.png" alt="River Dice 홈페이지로 이동" class="logo">
+                </a>
+                <a href="community.html">커뮤니티</a>
+                <a href="customer-service.html">고객센터</a>
+                <a href="store.html">스토어</a>
+            </nav>
+            <div class="auth-links">
+                <a href="signup.html">회원가입</a>
+                <a href="login.html">로그인</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="game-play-container">
+            <h1>게임 플레이</h1>
+            <p class="game-description">River Dice 게임을 즐겨보세요!</p>
+            
+            <div class="game-board">
+                <div class="game-area">
+                    <div class="dice-container">
+                        <div class="dice" id="dice1">⚀</div>
+                        <div class="dice" id="dice2">⚀</div>
+                    </div>
+                    <button class="roll-btn" id="rollBtn">주사위 굴리기</button>
+                    <div class="game-result" id="gameResult">결과가 여기에 표시됩니다</div>
+                    <div class="game-score">
+                        <div>점수: <span id="totalScore">0</span></div>
+                        <div>턴: <span id="turnCount">1</span></div>
+                    </div>
+                </div>
+                
+                <div class="game-info">
+                    <h3>게임 규칙</h3>
+                    <ul>
+                        <li>두 개의 주사위를 굴려서 점수를 얻습니다</li>
+                        <li>더블이 나오면 보너스 점수를 획득합니다</li>
+                        <li>7이 나오면 특별 보너스가 있습니다</li>
+                        <li>게임을 즐기며 최고 점수에 도전해보세요!</li>
+                    </ul>
+                    
+                    <div class="game-controls" style="margin-top: 20px;">
+                        <button class="btn-secondary" onclick="resetGame()">게임 초기화</button>
+                        <button class="btn-primary" onclick="saveScore()">점수 저장</button>
+                    </div>
+                    
+                    <div class="high-scores" style="margin-top: 20px;">
+                        <h4>최고 점수</h4>
+                        <div id="highScoreList">
+                            <div>1위: 250점</div>
+                            <div>2위: 180점</div>
+                            <div>3위: 120점</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="common.js"></script>
+    <script>
+        // 게임 클래스 (압축됨)
+        class DiceGame {
+            constructor() {
+                this.totalScore = 0;
+                this.turnCount = 1;
+                this.highScores = Storage.get('highScores', [250, 180, 120]);
+                this.init();
+            }
+
+            init() {
+                this.bindEvents();
+                this.updateUI();
+                this.renderHighScores();
+            }
+
+            bindEvents() {
+                Events.on(Utils.$('#rollBtn'), 'click', () => this.rollDice());
+            }
+
+            rollDice() {
+                const dice1 = Utils.random(1, 6);
+                const dice2 = Utils.random(1, 6);
+                const total = dice1 + dice2;
+                
+                this.animateDice(() => {
+                    this.showDiceResult(dice1, dice2);
+                    this.calculateScore(dice1, dice2, total);
+                    this.updateUI();
+                });
+            }
+
+            animateDice(callback) {
+                const rollBtn = Utils.$('#rollBtn');
+                rollBtn.disabled = true;
+                rollBtn.textContent = '굴리는 중...';
+                
+                let count = 0;
+                const interval = setInterval(() => {
+                    const dice1 = Utils.random(1, 6);
+                    const dice2 = Utils.random(1, 6);
+                    this.showDiceResult(dice1, dice2);
+                    
+                    count++;
+                    if (count >= 10) {
+                        clearInterval(interval);
+                        rollBtn.disabled = false;
+                        rollBtn.textContent = '주사위 굴리기';
+                        callback();
+                    }
+                }, 100);
+            }
+
+            showDiceResult(dice1, dice2) {
+                const diceSymbols = ['⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
+                Utils.$('#dice1').textContent = diceSymbols[dice1 - 1];
+                Utils.$('#dice2').textContent = diceSymbols[dice2 - 1];
+            }
+
+            calculateScore(dice1, dice2, total) {
+                let score = total;
+                let bonus = '';
+                
+                if (dice1 === dice2) {
+                    score *= 2;
+                    bonus = ' - 더블! 보너스 점수!';
+                } else if (total === 7) {
+                    score += 10;
+                    bonus = ' - 럭키 세븐! +10점';
+                }
+                
+                this.totalScore += score;
+                this.turnCount++;
+                
+                const result = `결과: ${dice1} + ${dice2} = ${total} (점수: +${score})${bonus}`;
+                Utils.$('#gameResult').textContent = result;
+                
+                if (bonus) {
+                    Notification.success(`${bonus.replace(' - ', '').replace('!', '')}!`);
+                }
+            }
+
+            updateUI() {
+                Utils.$('#totalScore').textContent = this.totalScore;
+                Utils.$('#turnCount').textContent = this.turnCount;
+            }
+
+            resetGame() {
+                if (confirm('게임을 초기화하시겠습니까?')) {
+                    this.totalScore = 0;
+                    this.turnCount = 1;
+                    Utils.$('#gameResult').textContent = '결과가 여기에 표시됩니다';
+                    Utils.$('#dice1').textContent = '⚀';
+                    Utils.$('#dice2').textContent = '⚀';
+                    this.updateUI();
+                    Notification.info('게임이 초기화되었습니다.');
+                }
+            }
+
+            saveScore() {
+                if (this.totalScore === 0) {
+                    Notification.error('저장할 점수가 없습니다.');
+                    return;
+                }
+
+                const newScore = this.totalScore;
+                this.highScores.push(newScore);
+                this.highScores.sort((a, b) => b - a);
+                this.highScores = this.highScores.slice(0, 5); // 상위 5개만 유지
+                
+                Storage.set('highScores', this.highScores);
+                this.renderHighScores();
+                
+                const rank = this.highScores.indexOf(newScore) + 1;
+                Notification.success(`점수 저장 완료! (${rank}위: ${newScore}점)`);
+            }
+
+            renderHighScores() {
+                const container = Utils.$('#highScoreList');
+                container.innerHTML = this.highScores.map((score, index) => 
+                    `<div>${index + 1}위: ${score}점</div>`
+                ).join('');
+            }
+        }
+
+        // 전역 함수들
+        let game;
+
+        function resetGame() {
+            game.resetGame();
+        }
+
+        function saveScore() {
+            game.saveScore();
+        }
+
+        // CSS 추가 (게임 전용)
+        if (!document.querySelector('#game-styles')) {
+            const style = document.createElement('style');
+            style.id = 'game-styles';
+            style.textContent = `
+            .game-play-container { max-width: 800px; margin: 0 auto; padding: 20px; }
+            .game-description { text-align: center; color: var(--text-secondary); margin-bottom: 30px; }
+            .game-board { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; background: var(--bg-white); padding: 30px; border-radius: var(--radius-lg); box-shadow: var(--shadow); }
+            .game-area { text-align: center; }
+            .dice-container { display: flex; gap: 20px; justify-content: center; margin-bottom: 30px; }
+            .dice { width: 80px; height: 80px; background: linear-gradient(45deg, var(--primary), var(--secondary)); color: white; display: flex; align-items: center; justify-content: center; font-size: 48px; border-radius: var(--radius-lg); box-shadow: var(--shadow); transition: var(--transition); }
+            .dice:hover { transform: rotate(5deg) scale(1.05); }
+            .roll-btn { background: var(--accent); color: white; border: none; padding: 15px 30px; border-radius: 25px; font-size: 18px; font-weight: 600; cursor: pointer; transition: var(--transition); margin-bottom: 20px; }
+            .roll-btn:hover:not(:disabled) { background: #ee5a52; transform: translateY(-2px); }
+            .roll-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+            .game-result { background: var(--bg-light); padding: 15px; border-radius: var(--radius); margin-bottom: 20px; font-weight: 600; }
+            .game-score { display: flex; gap: 20px; justify-content: center; font-size: 18px; font-weight: 600; }
+            .game-info h3 { color: var(--primary); margin-bottom: 15px; }
+            .game-info ul { padding-left: 20px; line-height: 1.8; }
+            .game-controls { display: flex; gap: 10px; }
+            .high-scores { background: var(--bg-light); padding: 15px; border-radius: var(--radius); }
+            .high-scores h4 { color: var(--primary); margin-bottom: 10px; }
+            .high-scores div { padding: 5px 0; border-bottom: 1px solid var(--border); }
+            .high-scores div:last-child { border-bottom: none; }
+            
+            @media (max-width: 768px) {
+                .game-board { grid-template-columns: 1fr; gap: 20px; padding: 20px; }
+                .dice { width: 60px; height: 60px; font-size: 36px; }
+                .game-score { flex-direction: column; gap: 10px; text-align: center; }
+                .game-controls { flex-direction: column; }
+            }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // 초기화
+        document.addEventListener('DOMContentLoaded', () => {
+            game = new DiceGame();
+        });
+    </script>
+</body>
+</html>

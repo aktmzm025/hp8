@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>고객센터 - River Dice</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <nav class="nav-center">
+                <a href="game-play.html">게임 플레이</a>
+                <a href="game-intro.html">게임 소개</a>
+                <a href="gallery.html">자료실</a>
+                <a href="index.html">
+                    <img src="img/KakaoTalk_20250724_174131534_01.png" alt="River Dice 홈페이지로 이동" class="logo">
+                </a>
+                <a href="community.html">커뮤니티</a>
+                <a href="customer-service.html">고객센터</a>
+                <a href="store.html">스토어</a>
+            </nav>
+            <div class="auth-links">
+                <a href="signup.html">회원가입</a>
+                <a href="login.html">로그인</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="text-center mb-4">
+            <h1>고객센터</h1>
+            <p class="text-secondary">River Dice와 관련된 모든 문의사항을 도와드립니다.</p>
+        </div>
+
+        <div class="card text-center mb-4">
+            <div class="flex-center" style="gap: 30px; flex-wrap: wrap;">
+                <div class="flex" style="align-items: center; gap: 10px; font-weight: 600; color: var(--success);">
+                    <span style="width: 12px; height: 12px; border-radius: 50%; background: var(--success); animation: pulse 2s infinite;"></span>
+                    실시간 지원 가능
+                </div>
+                <div class="text-secondary">평균 응답시간: 5분 이내</div>
+            </div>
+        </div>
+
+        <section class="mb-4">
+            <div class="grid-3" id="csMenu"></div>
+        </section>
+
+        <section class="card mb-4">
+            <h2 class="text-center mb-3">빠른 도움말</h2>
+            <div class="grid-4" id="quickHelp"></div>
+        </section>
+
+        <section class="card mb-4">
+            <h2 class="text-center mb-3">연락처 정보</h2>
+            <div class="grid-3" id="contactInfo"></div>
+        </section>
+
+        <section class="card mb-4">
+            <h2 class="text-center mb-3">운영시간</h2>
+            <div style="max-width: 500px; margin: 0 auto;" id="operatingHours"></div>
+            <p class="text-center text-secondary mt-3">※ 점심시간: 12:00 - 13:00 (상담 불가)</p>
+            <div class="text-center mt-3" style="padding: 15px; background: var(--bg-light); border-radius: 10px; font-weight: 600; color: var(--primary);">
+                현재 시간: <span id="currentTime"></span>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="text-center mb-3">최근 공지사항</h2>
+            <div id="recentNotices"></div>
+        </section>
+    </main>
+
+    <div id="inquiryModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>1:1 문의</h2>
+            <form id="inquiryForm">
+                <div class="form-group">
+                    <label for="inquiryType">문의 유형</label>
+                    <select id="inquiryType" required>
+                        <option value="">문의 유형 선택</option>
+                        <option value="account">계정 관련</option>
+                        <option value="payment">결제 관련</option>
+                        <option value="game">게임 관련</option>
+                        <option value="technical">기술적 문제</option>
+                        <option value="other">기타</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="inquiryTitle">제목</label>
+                    <input type="text" id="inquiryTitle" placeholder="문의 제목을 입력하세요" required>
+                </div>
+                <div class="form-group">
+                    <label for="inquiryContent">문의 내용</label>
+                    <textarea id="inquiryContent" placeholder="문의 내용을 상세히 입력해주세요" rows="8" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="inquiryEmail">답변 받을 이메일</label>
+                    <input type="email" id="inquiryEmail" placeholder="답변을 받을 이메일 주소" required>
+                </div>
+                <div class="flex" style="gap: 15px; justify-content: center; margin-top: 20px;">
+                    <button type="submit" class="btn-primary">문의 등록</button>
+                    <button type="button" class="btn-secondary" onclick="Modal.close()">취소</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="faqModal" class="modal">
+        <div class="modal-content" style="max-width: 800px;">
+            <span class="close">&times;</span>
+            <h2>자주 묻는 질문</h2>
+            <div class="form-group">
+                <input type="text" id="faqSearch" placeholder="질문을 검색하세요..." onkeyup="searchFAQ()">
+            </div>
+            <div class="flex-center mb-3" style="gap: 10px; flex-wrap: wrap;">
+                <button class="category-btn active" onclick="filterFAQ('all')">전체</button>
+                <button class="category-btn" onclick="filterFAQ('account')">계정</button>
+                <button class="category-btn" onclick="filterFAQ('payment')">결제</button>
+                <button class="category-btn" onclick="filterFAQ('game')">게임</button>
+                <button class="category-btn" onclick="filterFAQ('technical')">기술</button>
+            </div>
+            <div id="faqList"></div>
+        </div>
+    </div>
+
+    <script src="common.js"></script>
+    <script>
+        // 고객센터 데이터 (압축됨)
+        const csData = {
+            menu: [
+                { icon: '📞', title: '1:1 문의', desc: '개인적인 문제나 계정 관련 문의를 해보세요', stats: '오늘 처리: 89건 | 대기: 3건', action: 'openInquiry' },
+                { icon: '❓', title: '자주 묻는 질문', desc: '가장 많이 묻는 질문들의 답변을 확인해보세요', stats: '총 47개 질문 | 해결률: 94%', action: 'showFAQ' },
+                { icon: '📋', title: '공지사항', desc: '게임 업데이트와 중요한 소식들을 확인하세요', stats: '최신 공지: 2시간 전', link: 'news.html' },
+                { icon: '🐛', title: '버그 신고', desc: '게임에서 발견한 버그를 신고해주세요', stats: '이번 달 신고: 12건 | 수정: 10건', action: 'reportBug' },
+                { icon: '💡', title: '건의사항', desc: '게임 개선을 위한 아이디어를 제안해주세요', stats: '채택률: 23% | 보상 지급', action: 'suggest' },
+                { icon: '📈', title: '서버 상태', desc: '현재 서버 상태와 점검 일정을 확인하세요', stats: '서버 상태: 정상', action: 'showServerStatus' }
+            ],
+            quickHelp: [
+                { icon: '🔐', title: '로그인 문제', desc: '계정 접속이 안 될 때', topic: 'login' },
+                { icon: '💳', title: '결제 문제', desc: '결제 관련 문의사항', topic: 'payment' },
+                { icon: '🎮', title: '게임 이용', desc: '게임 플레이 방법', topic: 'game' },
+                { icon: '👤', title: '계정 관리', desc: '정보 변경 및 탈퇴', topic: 'account' }
+            ],
+            contact: [
+                { icon: '📧', title: '이메일', info: 'support@riverdice.com', note: '24시간 이내 답변', action: 'openEmail' },
+                { icon: '📞', title: '전화', info: '1588-1234', note: '평일 09:00 - 18:00', action: 'requestCallback' },
+                { icon: '💬', title: '라이브 채팅', info: '실시간 상담 가능', note: '평일 09:00 - 18:00', action: 'startLiveChat' }
+            ],
+            hours: [
+                { day: '평일', time: '09:00 - 18:00', status: '상담 가능', available: true },
+                { day: '토요일', time: '10:00 - 16:00', status: '상담 가능', available: true },
+                { day: '일요일/공휴일', time: '휴무', status: '휴무', available: false }
+            ],
+            notices: [
+                { badge: 'important', title: '시스템 점검 안내 (2025.02.01)', date: '2025.01.30' },
+                { badge: 'update', title: '신규 주사위 테마 추가', date: '2025.01.28' },
+                { badge: 'event', title: '주간 이벤트 진행중', date: '2025.01.25' }
+            ],
+            faqs: [
+                { category: 'account', question: 'Q. 비밀번호를 잊어버렸어요. 어떻게 재설정하나요?', answer: '로그인 페이지에서 "비밀번호 찾기" 버튼을 클릭하고, 가입시 등록한 이메일 주소를 입력하세요. 비밀번호 재설정 링크가 이메일로 전송됩니다.' },
+                { category: 'payment', question: 'Q. 결제가 완료되었는데 아이템을 받지 못했어요.', answer: '결제 처리에는 최대 10분 정도 소요될 수 있습니다. 10분 후에도 아이템을 받지 못하셨다면 고객센터로 결제 영수증과 함께 문의해주세요.' },
+                { category: 'game', question: 'Q. 게임이 자꾸 튕겨요. 어떻게 해결하나요?', answer: '브라우저 캐시를 삭제하고 페이지를 새로고침해보세요. 그래도 문제가 지속되면 다른 브라우저를 시도하거나 고객센터에 문의해주세요.' }
+            ]
+        };
+
+        // 고객센터 관리 클래스 (압축됨)
+        class CustomerService {
+            static init() {
+                this.renderAll();
+                this.bindEvents();
+                this.startClock();
+            }
+
+            static renderAll() {
+                this.renderMenu();
+                this.renderQuickHelp();
+                this.renderContact();
+                this.renderHours();
+                this.renderNotices();
+                this.renderFAQ();
+            }
+
+            static renderMenu() {
+                const container = Utils.$('#csMenu');
+                container.innerHTML = csData.menu.map(item => `
+                    <div class="card text-center" style="cursor: pointer; transition: var(--transition);" onclick="CustomerService.handleAction('${item.action}', '${item.link || ''}')" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <div style="font-size: 32px; margin-bottom: 15px;">${item.icon}</div>
+                        <h3 class="mb-2">${item.title}</h3>
+                        <p class="text-secondary mb-3" style="font-size: 14px;">${item.desc}</p>
+                        <div class="text-secondary" style="font-size: 12px; font-style: italic; margin-bottom: 15px;">${item.stats}</div>
+                        <div class="btn-primary" style="padding: 8px 16px; border-radius: 20px; font-size: 14px;">이용하기</div>
+                    </div>
+                `).join('');
+            }
+
+            static renderQuickHelp() {
+                const container = Utils.$('#quickHelp');
+                container.innerHTML = csData.quickHelp.map(item => `
+                    <div class="card text-center" style="cursor: pointer; transition: var(--transition);" onclick="CustomerService.showHelp('${item.topic}')" onmouseover="this.style.transform='translateY(-5px)'" onmouseout="this.style.transform='translateY(0)'">
+                        <div style="font-size: 32px; margin-bottom: 15px;">${item.icon}</div>
+                        <h4 class="mb-1">${item.title}</h4>
+                        <p class="text-secondary" style="font-size: 14px;">${item.desc}</p>
+                    </div>
+                `).join('');
+            }
+
+            static renderContact() {
+                const container = Utils.$('#contactInfo');
+                container.innerHTML = csData.contact.map(item => `
+                    <div class="card text-center">
+                        <div style="font-size: 32px; margin-bottom: 15px;">${item.icon}</div>
+                        <h3 class="mb-2" style="color: var(--primary);">${item.title}</h3>
+                        <p style="font-weight: 500; margin-bottom: 8px;">${item.info}</p>
+                        <p class="text-secondary mb-3" style="font-size: 14px;">${item.note}</p>
+                        <button class="btn-primary" onclick="CustomerService.handleContact('${item.action}')">${item.title} 이용</button>
+                    </div>
+                `).join('');
+            }
+
+            static renderHours() {
+                const container = Utils.$('#operatingHours');
+                container.innerHTML = csData.hours.map(item => `
+                    <div class="flex-between" style="padding: 15px 0; border-bottom: 1px solid var(--border);">
+                        <span style="font-weight: 600;">${item.day}</span>
+                        <span class="text-secondary">${item.time}</span>
+                        <span class="badge" style="padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; background: ${item.available ? 'var(--success)' : 'var(--error)'}; color: white;">
+                            ${item.status}
+                        </span>
+                    </div>
+                `).join('');
+            }
+
+            static renderNotices() {
+                const container = Utils.$('#recentNotices');
+                const badgeColors = { important: 'var(--error)', update: 'var(--info)', event: 'var(--warning)' };
+                
+                container.innerHTML = csData.notices.map(notice => `
+                    <div class="flex" style="align-items: center; gap: 15px; padding: 15px; border-bottom: 1px solid var(--border); cursor: pointer; transition: var(--transition);" onmouseover="this.style.background='var(--bg-light)'" onmouseout="this.style.background='transparent'">
+                        <div style="padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: 600; color: white; background: ${badgeColors[notice.badge]}; flex-shrink: 0;">
+                            ${notice.badge === 'important' ? '중요' : notice.badge === 'update' ? '업데이트' : '이벤트'}
+                        </div>
+                        <div style="flex: 1; font-weight: 500;">${notice.title}</div>
+                        <div class="text-secondary" style="font-size: 12px; flex-shrink: 0;">${notice.date}</div>
+                    </div>
+                `).join('');
+            }
+
+            static renderFAQ() {
+                const container = Utils.$('#faqList');
+                container.innerHTML = csData.faqs.map(faq => `
+                    <div class="faq-item" data-category="${faq.category}" style="border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; overflow: hidden;">
+                        <div class="faq-question" style="padding: 20px; background: var(--bg-light); cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: var(--transition);" onclick="CustomerService.toggleFAQ(this)" onmouseover="this.style.background='#f0f2ff'" onmouseout="this.style.background='var(--bg-light)'">
+                            <span style="font-weight: 600;">${faq.question}</span>
+                            <span class="faq-toggle" style="font-size: 24px; font-weight: bold; color: var(--primary);">+</span>
+                        </div>
+                        <div class="faq-answer" style="padding: 20px; background: white; display: none; border-top: 1px solid var(--border);">
+                            <p style="line-height: 1.6; color: var(--text-secondary);">${faq.answer}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            static bindEvents() {
+                Events.on(Utils.$('#inquiryForm'), 'submit', this.handleInquiry);
+            }
+
+            static handleAction(action, link) {
+                if (link) {
+                    location.href = link;
+                } else {
+                    this[action]?.();
+                }
+            }
+
+            static openInquiry() { Modal.open('inquiryModal'); }
+            static showFAQ() { Modal.open('faqModal'); }
+            static reportBug() { Notification.info('버그 신고 기능을 준비중입니다.'); }
+            static suggest() { Notification.info('건의사항 기능을 준비중입니다.'); }
+            static showServerStatus() { Notification.info('모든 서버가 정상 작동중입니다.'); }
+
+            static handleContact(action) {
+                const actions = {
+                    openEmail: () => Notification.info('이메일 클라이언트가 열립니다.\n주소: support@riverdice.com'),
+                    requestCallback: () => {
+                        const phone = prompt('콜백을 받을 전화번호를 입력하세요:');
+                        if (phone) Notification.success(`${phone}로 콜백 요청이 접수되었습니다.`);
+                    },
+                    startLiveChat: () => Notification.info('라이브 채팅 창이 열립니다.')
+                };
+                actions[action]?.();
+            }
+
+            static showHelp(topic) {
+                const helpContent = {
+                    login: '로그인에 문제가 있으시면:\n1. 아이디/비밀번호를 정확히 입력했는지 확인\n2. 비밀번호 찾기 기능 이용\n3. 브라우저 쿠키/캐시 삭제 후 재시도',
+                    payment: '결제 문제 해결:\n1. 결제 정보 정확성 확인\n2. 카드 한도 및 잔액 확인\n3. 10분 후에도 아이템 미지급시 고객센터 문의',
+                    game: '게임 이용 방법:\n1. 게임 소개 페이지에서 규칙 확인\n2. 튜토리얼 플레이 권장\n3. 커뮤니티 공략게시판 참고',
+                    account: '계정 관리:\n1. 마이페이지에서 정보 수정 가능\n2. 탈퇴는 고객센터 문의 필요\n3. 개인정보는 암호화하여 안전 보관'
+                };
+                alert(helpContent[topic]);
+            }
+
+            static handleInquiry(e) {
+                e.preventDefault();
+                if (!Form.validate(e.target)) return;
+                
+                Loading.show('문의 등록 중...');
+                
+                setTimeout(() => {
+                    Loading.hide();
+                    const inquiryNo = 'INQ' + Date.now().toString().slice(-6);
+                    Notification.success(`문의가 접수되었습니다.\n문의번호: ${inquiryNo}`);
+                    Modal.close();
+                    Form.reset(e.target);
+                }, 1500);
+            }
+
+            static toggleFAQ(element) {
+                const faqItem = element.parentElement;
+                const answer = faqItem.querySelector('.faq-answer');
+                const toggle = element.querySelector('.faq-toggle');
+                
+                Utils.$$('.faq-answer').forEach(ans => {
+                    if (ans !== answer) {
+                        ans.style.display = 'none';
+                        ans.parentElement.querySelector('.faq-toggle').textContent = '+';
+                    }
+                });
+                
+                if (answer.style.display === 'block') {
+                    answer.style.display = 'none';
+                    toggle.textContent = '+';
+                } else {
+                    answer.style.display = 'block';
+                    toggle.textContent = '-';
+                }
+            }
+
+            static startClock() {
+                const updateTime = () => {
+                    Utils.$('#currentTime').textContent = Utils.formatTime();
+                };
+                updateTime();
+                setInterval(updateTime, 1000);
+            }
+        }
+
+        // 글로벌 함수들 (압축됨)
+        function searchFAQ() {
+            const searchTerm = Utils.$('#faqSearch').value.toLowerCase();
+            const faqItems = Utils.$('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer p').textContent.toLowerCase();
+                
+                item.style.display = (question.includes(searchTerm) || answer.includes(searchTerm)) ? 'block' : 'none';
+            });
+        }
+
+        function filterFAQ(category) {
+            Utils.$('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const faqItems = Utils.$('.faq-item');
+            faqItems.forEach(item => {
+                item.style.display = (category === 'all' || item.dataset.category === category) ? 'block' : 'none';
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => CustomerService.init());
+    </script>
+</body>
+</html>
